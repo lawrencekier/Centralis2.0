@@ -5,7 +5,6 @@ import "./Style/A-Sidebar.css";
 import { 
   FaThLarge, 
   FaUsers, 
-  FaUserShield, 
   FaBookOpen, 
   FaHistory, 
   FaCog, 
@@ -88,11 +87,6 @@ const Sidebar = () => {
               <li>
                 <NavLink to="/users" className={({ isActive }) => isActive ? "active" : ""}>
                   <FaUsers /> <span>User Management</span>
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/roles" className={({ isActive }) => isActive ? "active" : ""}>
-                  <FaUserShield /> <span>Roles & Permissions</span>
                 </NavLink>
               </li>
             </ul>

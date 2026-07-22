@@ -33,11 +33,10 @@ const ProfilePage = () => {
         if (error) throw error;
 
         if (data) {
-          const [first, ...last] = (data.display_name || "").split(" ");
           setFormData((prev) => ({
             ...prev,
-            firstName: first || "",
-            lastName: last.join(" ") || "",
+            firstName: data.first_name || "",
+            lastName: data.last_name || "",
             email: user.email || "",
             specialization: data.specialization || "",
             department: data.department || "Computer Science Department",
@@ -68,10 +67,10 @@ const ProfilePage = () => {
       const { error: profileError } = await supabase
         .from("profiles")
         .update({
+          first_name: formData.firstName,
+          last_name: formData.lastName,
           display_name: `${formData.firstName} ${formData.lastName}`,
-          specialization: formData.specialization,
-          department: formData.department,
-          phone: formData.phone
+          specialization: formData.specialization
         })
         .eq("id", user.id);
 
@@ -192,6 +191,7 @@ const ProfilePage = () => {
                       onChange={handleChange}
                       placeholder="Leave blank to keep current"
                       className="profile-form-input"
+                      autoComplete="new-password"
                     />
                   </div>
                   <div className="profile-form-group">
@@ -202,6 +202,7 @@ const ProfilePage = () => {
                       value={formData.confirmPassword}
                       onChange={handleChange}
                       className="profile-form-input"
+                      autoComplete="new-password"
                     />
                   </div>
                 </div>

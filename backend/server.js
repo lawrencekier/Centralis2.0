@@ -309,6 +309,7 @@ app.get("/requirements", async (req, res) => {
   const limit = parseInt(req.query.limit) || 10;
   const search = req.query.search || "";
   const category = req.query.category || "";
+  const isArchived = req.query.is_archived === "true";
 
   const start = (page - 1) * limit;
   const end = start + limit - 1;
@@ -321,6 +322,7 @@ app.get("/requirements", async (req, res) => {
 
     if (search) query = query.ilike("requirement_name", `%${search}%`);
     if (category) query = query.eq("category", category);
+    query = query.eq("active", !isArchived);
 
     const { data, count, error } = await query.range(start, end);
     if (error) throw error;
@@ -402,6 +404,28 @@ app.put("/requirements/:id/assign", async (req, res) => {
     }
 
     res.json({ message: "Assignments updated successfully!", data });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put("/requirements/archive", async (req, res) => {
+  const { requirement_ids } = req.body;
+  try {
+    const { data, error } = await supabase.from("requirements").update({ active: false }).in("requirement_id", requirement_ids).select();
+    if (error) throw error;
+    res.json({ message: "Archived successfully", data });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put("/requirements/restore", async (req, res) => {
+  const { requirement_ids } = req.body;
+  try {
+    const { data, error } = await supabase.from("requirements").update({ active: true }).in("requirement_id", requirement_ids).select();
+    if (error) throw error;
+    res.json({ message: "Restored successfully", data });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

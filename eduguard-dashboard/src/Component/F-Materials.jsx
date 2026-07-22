@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import "./Style/F-Materials.css";
-import { FaSearch, FaFilePdf, FaDownload, FaFilter, FaEye, FaCloudUploadAlt, FaCheckCircle, FaClock, FaExclamationTriangle, FaTimes, FaFileAlt, FaFilePowerpoint, FaFileWord, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { FaSearch, FaFilePdf, FaDownload, FaFilter, FaEye, FaCloudUploadAlt, FaCheckCircle, FaClock, FaExclamationTriangle, FaTimes, FaFileAlt, FaFilePowerpoint, FaFileWord, FaChevronLeft, FaChevronRight, FaBookOpen } from 'react-icons/fa';
 import { useAuth } from '../Context/AuthContext';
 import { supabase } from '../lib/supabase';
 
@@ -174,55 +174,61 @@ const Materials = () => {
     <div className="acad-res-viewport-container">
       <div className="acad-res-layout-shell">
 
-        {/* HEADER */}
+        {/* ── HEADER with Segmented Control ── */}
         <header className="acad-res-sticky-header">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+          <div className="acad-header-row">
             <div>
               <h2>{activeView === "browse" ? "Academic Resources" : "My Uploads"}</h2>
-              <p style={{ margin: '4px 0 0 0' }}>
+              <p>
                 {activeView === "browse"
                   ? `Browse and download faculty ${activeTab === "materials" ? "materials" : "assessments"}`
                   : "Track and manage your submitted materials"}
               </p>
             </div>
+
+            {/* Segmented Control — Primary View Switcher */}
+            <div className="acad-segmented-control">
+              <button
+                className={`acad-segment-btn ${activeView === "browse" ? "is-active" : ""}`}
+                onClick={() => { setActiveView("browse"); setPage(1); }}
+              >
+                <span className="acad-segment-dot" />
+                <FaBookOpen style={{ fontSize: '14px' }} />
+                Browse Resources
+              </button>
+              <button
+                className={`acad-segment-btn ${activeView === "my-uploads" ? "is-active" : ""}`}
+                onClick={() => setActiveView("my-uploads")}
+              >
+                <span className="acad-segment-dot" />
+                <FaCloudUploadAlt style={{ fontSize: '14px' }} />
+                My Uploads
+              </button>
+            </div>
           </div>
         </header>
 
-        {/* VIEW SWITCHER + TABS */}
-        <div className="acad-res-tabs-bar">
-          <button
-            className={`acad-res-toggle-tab ${activeView === "browse" ? "is-active" : ""}`}
-            onClick={() => { setActiveView("browse"); setPage(1); }}
-          >
-            Browse Resources
-          </button>
-          <button
-            className={`acad-res-toggle-tab ${activeView === "my-uploads" ? "is-active" : ""}`}
-            onClick={() => setActiveView("my-uploads")}
-          >
-            <FaCloudUploadAlt style={{ marginRight: '6px' }} /> My Uploads
-          </button>
+        {/* ── SUB-TABS: Only visible in Browse mode ── */}
+        {activeView === "browse" ? (
+          <div className="acad-sub-tabs-bar">
+            <button
+              className={`acad-sub-tab ${activeTab === "materials" ? "is-active" : ""}`}
+              onClick={() => { setActiveTab("materials"); setPage(1); }}
+            >
+              Materials
+            </button>
+            <button
+              className={`acad-sub-tab ${activeTab === "assessment" ? "is-active" : ""}`}
+              onClick={() => { setActiveTab("assessment"); setPage(1); }}
+            >
+              Assessments
+            </button>
+          </div>
+        ) : (
+          <div className="acad-sub-tabs-spacer" />
+        )}
 
-          {activeView === "browse" && (
-            <>
-              <div style={{ width: '1px', background: '#cbd5e1', margin: '0 4px' }} />
-              <button
-                className={`acad-res-toggle-tab ${activeTab === "materials" ? "is-active" : ""}`}
-                onClick={() => { setActiveTab("materials"); setPage(1); }}
-              >
-                Materials
-              </button>
-              <button
-                className={`acad-res-toggle-tab ${activeTab === "assessment" ? "is-active" : ""}`}
-                onClick={() => { setActiveTab("assessment"); setPage(1); }}
-              >
-                Assessments
-              </button>
-            </>
-          )}
-        </div>
-
-        {/* CONTENT AREA */}
+        {/* ── CONTENT AREA ── */}
         <div className="acad-res-content-area">
           <div className="acad-res-main-card">
 
@@ -235,15 +241,15 @@ const Materials = () => {
                     <input type="text" placeholder="Search by filename..." value={searchTerm}
                       onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }} />
                   </div>
-                  <div className="acad-res-menu-anchor" style={{ display: 'flex', gap: '16px', minWidth: 'auto', flex: '1' }}>
+                  <div className="acad-res-menu-anchor" style={{ display: 'flex', gap: '14px', minWidth: 'auto', flex: '1' }}>
                     <div className="acad-res-search-box" style={{ flex: '1' }}>
-                      <FaFilter style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+                      <FaFilter style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
                       <input type="text" placeholder="Filter by Subject..." value={subjectFilter}
-                        style={{ paddingLeft: '46px' }}
+                        style={{ paddingLeft: '42px' }}
                         onChange={(e) => { setSubjectFilter(e.target.value); setPage(1); }} />
                     </div>
                     <div className="acad-res-search-box" style={{ flex: '1' }}>
-                      <input type="date" value={dateFilter} style={{ paddingLeft: '16px' }}
+                      <input type="date" value={dateFilter} style={{ paddingLeft: '14px' }}
                         onChange={(e) => { setDateFilter(e.target.value); setPage(1); }} />
                     </div>
                   </div>
@@ -337,7 +343,7 @@ const Materials = () => {
                   </div>
                   <select value={uploadStatusFilter}
                     onChange={(e) => setUploadStatusFilter(e.target.value)}
-                    style={{ padding: '12px 16px', border: '1px solid #e2e8f0', borderRadius: '14px', fontSize: '14px', fontFamily: 'Inter, sans-serif', outline: 'none', cursor: 'pointer' }}>
+                    style={{ padding: '11px 16px', border: '1px solid #e2e8f0', borderRadius: '12px', fontSize: '14px', fontFamily: 'Inter, sans-serif', outline: 'none', cursor: 'pointer', background: '#fafbfc' }}>
                     <option value="all">All Statuses</option>
                     <option value="approved">Approved</option>
                     <option value="pending">Pending</option>

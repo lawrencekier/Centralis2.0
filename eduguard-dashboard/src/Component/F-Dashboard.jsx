@@ -40,15 +40,34 @@ const Dashboard = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Get display name
+  // Get display name from profiles table
   useEffect(() => {
-    if (user?.user_metadata?.display_name) {
-      setDisplayName(user.user_metadata.display_name);
-    } else if (user?.user_metadata?.first_name) {
-      setDisplayName(`${user.user_metadata.first_name} ${user.user_metadata.last_name || ''}`.trim());
-    } else if (user?.email) {
-      setDisplayName(user.email.split('@')[0]);
-    }
+    if (!user) return;
+    const fetchDisplayName = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("first_name, last_name, display_name")
+          .eq("id", user.id)
+          .single();
+
+        if (error) throw error;
+
+        if (data) {
+          if (data.first_name) {
+            setDisplayName(`${data.first_name} ${data.last_name || ''}`.trim());
+          } else if (data.display_name) {
+            setDisplayName(data.display_name);
+          } else {
+            setDisplayName(user.email?.split('@')[0] || 'User');
+          }
+        }
+      } catch (err) {
+        console.error("Failed to fetch display name:", err.message);
+        setDisplayName(user.email?.split('@')[0] || 'User');
+      }
+    };
+    fetchDisplayName();
   }, [user]);
 
   // Fetch stats from Supabase

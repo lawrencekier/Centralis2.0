@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { FaSearch, FaPlus, FaTrash, FaEdit, FaRegBell, FaTimes, FaCalendarAlt, FaClock, FaCheckSquare, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaSearch, FaPlus, FaTrash, FaEdit, FaRegBell, FaTimes, FaCalendarAlt, FaClock, FaCheckSquare, FaChevronLeft, FaChevronRight, FaArchive, FaUndo } from "react-icons/fa";
 import "./Style/A-Requirement.css"; 
 
 const RequirementsPage = () => {
@@ -10,6 +10,11 @@ const RequirementsPage = () => {
   // Tab State & Selection State
   const [activeTab, setActiveTab] = useState("materials"); 
   const [selectedReqs, setSelectedReqs] = useState([]);
+  
+  // Archiving & Rollover State
+  const [showArchived, setShowArchived] = useState(false);
+  const [showRolloverModal, setShowRolloverModal] = useState(false);
+  const [rolloverSelections, setRolloverSelections] = useState([]);
   
   const [currentPage, setCurrentPage] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
@@ -33,12 +38,12 @@ const RequirementsPage = () => {
 
   const limit = 10;
 
-  // Fetch when Tab, Page, or Search changes
+  // Fetch when Tab, Page, Search, or Archive status changes
   useEffect(() => {
     fetchRequirements();
     setSelectedReqs([]);
     fetchTeachers();
-  }, [currentPage, searchTerm, activeTab]);
+  }, [currentPage, searchTerm, activeTab, showArchived]);
 
   const fetchTeachers = async () => {
     try {
@@ -54,7 +59,7 @@ const RequirementsPage = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `http://localhost:5000/requirements?page=${currentPage}&limit=${limit}&search=${searchTerm}&category=${activeTab}`
+        `http://localhost:5000/requirements?page=${currentPage}&limit=${limit}&search=${searchTerm}&category=${activeTab}&is_archived=${showArchived}`
       );
       const result = await res.json();
       setRequirements(result.data || []);
@@ -76,6 +81,56 @@ const RequirementsPage = () => {
     } else {
       setSelectedReqs([]);
     }
+  };
+
+  // --- ARCHIVING ACTIONS ---
+  const handleArchive = async (idsToArchive) => {
+    if (!idsToArchive || idsToArchive.length === 0) return;
+    if (!window.confirm(`Are you sure you want to archive ${idsToArchive.length} requirement(s)?`)) return;
+    try {
+      const res = await fetch("http://localhost:5000/requirements/archive", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ requirement_ids: idsToArchive })
+      });
+      if (res.ok) {
+        setSelectedReqs([]);
+        fetchRequirements();
+      }
+    } catch (err) { console.error(err); alert("Failed to archive"); }
+  };
+
+  const handleRestore = async (idsToRestore) => {
+    if (!idsToRestore || idsToRestore.length === 0) return;
+    try {
+      const res = await fetch("http://localhost:5000/requirements/restore", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ requirement_ids: idsToRestore })
+      });
+      if (res.ok) {
+        setSelectedReqs([]);
+        fetchRequirements();
+      }
+    } catch (err) { console.error(err); alert("Failed to restore"); }
+  };
+
+  const processRollover = async () => {
+    const toArchive = requirements.filter(r => !rolloverSelections.includes(r.requirement_id)).map(r => r.requirement_id);
+    if (toArchive.length > 0) {
+      try {
+        const res = await fetch("http://localhost:5000/requirements/archive", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ requirement_ids: toArchive })
+        });
+        if (res.ok) {
+          fetchRequirements();
+        }
+      } catch (err) { console.error(err); alert("Failed to process rollover archiving"); }
+    }
+    setShowRolloverModal(false);
+    alert("New semester started successfully!");
   };
 
   // --- ACTIONS ---
@@ -199,16 +254,52 @@ const RequirementsPage = () => {
           </div>
           
           <div className="req-action-group">
-            {/* Show Set Deadline button ONLY if items are selected */}
-            {selectedReqs.length > 0 && (
-              <button className="req-btn-deadline" onClick={() => setShowDeadlineModal(true)}>
-                <FaCalendarAlt /> Set Deadline ({selectedReqs.length})
+            <button 
+              className="req-btn-secondary" 
+              style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #e2e8f0', background: showArchived ? '#f1f5f9' : 'white', cursor: 'pointer', fontWeight: 600, fontSize: '13px' }}
+              onClick={() => { setShowArchived(!showArchived); setCurrentPage(1); }}
+            >
+              {showArchived ? 'View Active' : 'View Archives'}
+            </button>
+
+            {!showArchived && (
+              <button 
+                className="req-btn-secondary" 
+                style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #166534', color: '#166534', background: '#f0fdf4', cursor: 'pointer', fontWeight: 600, fontSize: '13px' }}
+                onClick={() => {
+                  setRolloverSelections(requirements.map(r => r.requirement_id));
+                  setShowRolloverModal(true);
+                }}
+              >
+                Start New Semester
               </button>
             )}
 
-            <button className="req-btn-primary" onClick={() => setShowAddModal(true)}>
-              <FaPlus /> Add Requirement
-            </button>
+            {/* Show Action buttons ONLY if items are selected */}
+            {selectedReqs.length > 0 && (
+              <>
+                {!showArchived ? (
+                  <>
+                    <button className="req-btn-deadline" onClick={() => setShowDeadlineModal(true)}>
+                      <FaCalendarAlt /> Set Deadline ({selectedReqs.length})
+                    </button>
+                    <button className="req-btn-secondary" style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #ef4444', color: '#ef4444', background: '#fef2f2', cursor: 'pointer' }} onClick={() => handleArchive(selectedReqs)}>
+                      Archive ({selectedReqs.length})
+                    </button>
+                  </>
+                ) : (
+                  <button className="req-btn-secondary" style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #3b82f6', color: '#3b82f6', background: '#eff6ff', cursor: 'pointer' }} onClick={() => handleRestore(selectedReqs)}>
+                    Restore ({selectedReqs.length})
+                  </button>
+                )}
+              </>
+            )}
+
+            {!showArchived && (
+              <button className="req-btn-primary" onClick={() => setShowAddModal(true)}>
+                <FaPlus /> Add Requirement
+              </button>
+            )}
           </div>
         </div>
 
@@ -220,18 +311,17 @@ const RequirementsPage = () => {
                 <th style={{ width: '40px', textAlign: 'center' }}>
                   <input type="checkbox" className="req-row-checkbox" checked={isAllSelected} onChange={handleSelectAll} />
                 </th>
-                <th>ID</th>
                 <th>Requirement Name</th>
+                <th>Semester</th>
                 <th>Deadline</th>
-                <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan="6" style={{textAlign: 'center', padding: '40px'}}>Loading data...</td></tr>
+                <tr><td colSpan="5" style={{textAlign: 'center', padding: '40px'}}>Loading data...</td></tr>
               ) : requirements.length === 0 ? (
-                <tr><td colSpan="6" style={{textAlign: 'center', padding: '40px', color: '#64748b'}}>No requirements found in this category.</td></tr>
+                <tr><td colSpan="5" style={{textAlign: 'center', padding: '40px', color: '#64748b'}}>No requirements found in this category.</td></tr>
               ) : (
                 requirements.map((req) => {
                   const isSelected = selectedReqs.includes(req.requirement_id);
@@ -247,14 +337,27 @@ const RequirementsPage = () => {
                           onChange={() => handleSelectRow(req.requirement_id)} 
                         />
                       </td>
-                      <td className="req-text-light">#{req.requirement_id}</td>
                       <td className="req-font-bold">{req.requirement_name}</td>
+                      <td>
+                        <span className={`req-pill-badge ${req.semester_based ? "sem-based" : "sem-perm"}`}>
+                          {req.semester_based ? "Per Semester" : "Permanent"}
+                        </span>
+                      </td>
                       <td className={isOverdue ? "req-text-danger" : "req-text-light"}>
                         {req.due_date ? new Date(req.due_date).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : "Not Set"}
                         {isOverdue && <span className="req-overdue-tag">Overdue</span>}
                       </td>
-                      <td><label className="req-toggle"><input type="checkbox" checked={req.active} readOnly /><span className="req-toggle-slider"></span></label></td>
-                      <td><div className="req-btn-stack"><FaEdit className="req-edit-btn" /><FaTrash className="req-delete-btn" /></div></td>
+                      <td>
+                        <div className="req-btn-stack">
+                          {!showArchived && <FaEdit className="req-edit-btn" title="Edit" />}
+                          {!showArchived ? (
+                            <FaArchive className="req-edit-btn" style={{ color: '#f59e0b', cursor: 'pointer' }} onClick={() => handleArchive([req.requirement_id])} title="Archive" />
+                          ) : (
+                            <FaUndo className="req-edit-btn" style={{ color: '#3b82f6', cursor: 'pointer' }} onClick={() => handleRestore([req.requirement_id])} title="Restore" />
+                          )}
+                          <FaTrash className="req-delete-btn" title="Delete" />
+                        </div>
+                      </td>
                     </tr>
                   );
                 })
@@ -277,6 +380,55 @@ const RequirementsPage = () => {
           </div>
         </div>
       </div>
+
+      {/* -------------------------------------------------------------
+          MODAL: SEMESTER ROLLOVER WIZARD
+      ------------------------------------------------------------- */}
+      {showRolloverModal && (
+        <div className="req-overlay">
+          <div className="req-modal-container" style={{ maxWidth: '600px' }}>
+            <div className="req-modal-header">
+              <div className="req-modal-title">
+                <h3>Start New Semester</h3>
+                <p>Select which requirements to <strong style={{color: '#166534'}}>KEEP ACTIVE</strong>. Unselected ones will be archived.</p>
+              </div>
+              <FaTimes className="req-modal-close" onClick={() => setShowRolloverModal(false)} />
+            </div>
+            <div className="req-form-box" style={{ maxHeight: '400px', overflowY: 'auto' }}>
+              {requirements.length === 0 ? (
+                <p style={{ textAlign: 'center', color: '#64748b', padding: '20px' }}>No active requirements to rollover.</p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {requirements.map(req => (
+                    <label key={req.requirement_id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', background: rolloverSelections.includes(req.requirement_id) ? '#f0fdf4' : '#f8fafc', border: `1px solid ${rolloverSelections.includes(req.requirement_id) ? '#bbf7d0' : '#e2e8f0'}`, borderRadius: '8px', cursor: 'pointer', transition: 'all 0.2s ease' }}>
+                      <input 
+                        type="checkbox" 
+                        style={{ width: '18px', height: '18px', accentColor: '#166534' }}
+                        checked={rolloverSelections.includes(req.requirement_id)}
+                        onChange={(e) => {
+                          setRolloverSelections(prev => 
+                            e.target.checked 
+                              ? [...prev, req.requirement_id] 
+                              : prev.filter(id => id !== req.requirement_id)
+                          );
+                        }} 
+                      />
+                      <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <span style={{ fontWeight: 600, color: '#1e293b' }}>{req.requirement_name}</span>
+                        <span style={{ fontSize: '12px', color: '#64748b' }}>Current Status: {req.active ? 'Active' : 'Archived'}</span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="req-modal-footer">
+              <button className="req-btn-save" onClick={processRollover}>Process Rollover</button>
+              <button className="req-btn-cancel" onClick={() => setShowRolloverModal(false)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* -------------------------------------------------------------
           MODAL 1: ADD NEW REQUIREMENT

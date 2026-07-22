@@ -245,14 +245,6 @@ const AChecklist = () => {
           <p style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>Real-time auditing of faculty submission tasks.</p>
         </div>
         <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <select value={schoolYear} onChange={(e) => setSchoolYear(e.target.value)} className="period-select" style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-            <option value="2025-2026">2025-2026</option>
-            <option value="2026-2027">2026-2027</option>
-          </select>
-          <select value={semester} onChange={(e) => setSemester(e.target.value)} className="period-select" style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
-            <option value="1st Semester">1st Semester</option>
-            <option value="2nd Semester">2nd Semester</option>
-          </select>
           <button className="btn-secondary" onClick={exportCSV} style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #e2e8f0', background: 'white', display: 'flex', alignItems: 'center', gap: '6px' }}><FaDownload /> CSV</button>
           <button className="btn-secondary" onClick={() => window.print()} style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #e2e8f0', background: 'white', display: 'flex', alignItems: 'center', gap: '6px' }}><FaPrint /> Print</button>
         </div>
@@ -303,7 +295,6 @@ const AChecklist = () => {
                 <th key={col.requirement_id}>
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px' }}>
                     <span>{col.requirement_name}</span>
-                    <button className="btn-secondary" style={{ padding: '2px 6px', fontSize: '10px' }} onClick={(e) => openAssignModal(col, e)}>Assign</button>
                   </div>
                 </th>
               ))}

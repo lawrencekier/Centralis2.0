@@ -6,7 +6,6 @@ import Sidebar from "../Component/A-Sidebar.jsx";
 import Dashboard from "../Component/A-Dashboard.jsx";
 import AChecklist from "../Component/A-Checklist.jsx"; // ✅ Fixed Path
 import UserManagement from "../Component/A-UserManagement.jsx";
-import RoleAndPermission from "../Component/A-RoleandPermission.jsx";
 import Materials from "../Component/A-Materials.jsx";
 import LogHistory from "../Component/A-LogHistory.jsx";
 import Settings from "../Component/A-Settings.jsx";
@@ -45,10 +44,6 @@ function App() {
             element={<UserManagement />}
           />
 
-          <Route
-            path="/roles"
-            element={<RoleAndPermission />}
-          />
 
           <Route
             path="/materials"

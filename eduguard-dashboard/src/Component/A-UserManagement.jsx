@@ -5,7 +5,8 @@ import {
   FaPlus,
   FaTrash,
   FaEdit,
-  FaBell
+  FaBell,
+  FaEye
 } from 'react-icons/fa';
 
 const UserManagement = () => {
@@ -13,6 +14,7 @@ const UserManagement = () => {
   const [newEmail, setNewEmail] = useState("");
   const [selectedRole, setSelectedRole] = useState("instructor");
   const [showModal, setShowModal] = useState(false);
+  const [viewUser, setViewUser] = useState(null);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("All Roles");
   const [page, setPage] = useState(1);
@@ -115,10 +117,6 @@ const UserManagement = () => {
               }}
             />
           </div>
-          <div className="notification-bell" style={{ marginLeft: '15px' }}>
-            <FaBell />
-            <span className="badge"></span>
-          </div>
         </div>
       </header>
 
@@ -207,6 +205,7 @@ const UserManagement = () => {
 
                   <td>
                     <div className="action-buttons">
+                      <FaEye className="edit-icon" title="View Profile" onClick={() => setViewUser(user)} />
                       <FaEdit className="edit-icon" />
                       <FaTrash
                         className="delete-icon"
@@ -232,6 +231,42 @@ const UserManagement = () => {
             <button className="page-btn" disabled={page >= Math.ceil(filteredUsers.length / itemsPerPage)} onClick={() => setPage(page + 1)}>Next</button>
           </div>
         </div>
+
+      {/* VIEW PROFILE MODAL */}
+      {viewUser && (
+        <div className="modal-overlay" onClick={() => setViewUser(null)}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '480px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
+              <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, #166534, #14532d)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 700, flexShrink: 0 }}>
+                {(viewUser.first_name || viewUser.display_name || viewUser.email || '?').charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <h3 style={{ margin: 0 }}>{viewUser.first_name ? `${viewUser.first_name} ${viewUser.last_name || ''}` : viewUser.display_name || 'Unknown'}</h3>
+                <p style={{ margin: '2px 0 0', color: '#64748b', fontSize: '13px' }}>{viewUser.email}</p>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {[
+                { label: 'Role', value: viewUser.role ? viewUser.role.charAt(0).toUpperCase() + viewUser.role.slice(1).replace('_', ' ') : 'N/A' },
+                { label: 'Specialization', value: viewUser.specialization || 'Not set' },
+                { label: 'Employment Status', value: viewUser.employment_status ? viewUser.employment_status.charAt(0).toUpperCase() + viewUser.employment_status.slice(1) : 'N/A' },
+                { label: 'Status', value: viewUser.status ? viewUser.status.charAt(0).toUpperCase() + viewUser.status.slice(1) : 'Active' },
+                { label: 'Created', value: viewUser.created_at ? new Date(viewUser.created_at).toLocaleDateString() : 'N/A' },
+              ].map((item, i) => (
+                <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #f1f5f9' }}>
+                  <span style={{ fontSize: '13px', color: '#64748b', fontWeight: 500 }}>{item.label}</span>
+                  <span style={{ fontSize: '14px', color: '#1e293b', fontWeight: 600, textTransform: 'capitalize' }}>{item.value}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="modal-actions" style={{ marginTop: '20px' }}>
+              <button className="modal-cancel-btn" onClick={() => setViewUser(null)}>Close</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       </div>
 
