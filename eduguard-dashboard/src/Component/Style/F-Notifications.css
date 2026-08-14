@@ -32,10 +32,7 @@
 .notifications-header h2 {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #166534, #14532d);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: #6B2A2D;
   margin: 0;
 }
 
@@ -73,7 +70,7 @@
 .notifications-header-section h3 {
   font-size: 18px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0;
 }
 
@@ -108,7 +105,7 @@
 }
 
 .notification-item.bg-success-light {
-  background: #f0fdf4;
+  background: #fef2f2;
 }
 
 .notification-item.bg-error-light {
@@ -124,7 +121,7 @@
 }
 
 .notification-item.border-success {
-  border-left-color: #166534;
+  border-left-color: #6B2A2D;
 }
 
 .notification-item.border-error {
@@ -132,7 +129,7 @@
 }
 
 .notification-item.border-warning {
-  border-left-color: #f59e0b;
+  border-left-color: #D96B18;
 }
 
 .notification-item.border-info {
@@ -151,8 +148,8 @@
 }
 
 .icon-bg-success {
-  background: #dcfce7;
-  color: #166534;
+  background: #ffe4e6;
+  color: #6B2A2D;
 }
 
 .icon-bg-error {
@@ -162,7 +159,7 @@
 
 .icon-bg-warning {
   background: #fed7aa;
-  color: #ea580c;
+  color: #D96B18;
 }
 
 .icon-bg-info {
@@ -186,7 +183,7 @@
 .notification-header h4 {
   font-size: 15px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0;
 }
 
@@ -225,7 +222,7 @@
 
 .action-icon:hover {
   background: #f8fafc;
-  color: #166534;
+  color: #6B2A2D;
 }
 
 .action-icon.delete:hover {
@@ -272,8 +269,8 @@
 }
 
 .restore-all-btn:hover {
-  border-color: #166534;
-  color: #166534;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
   background: #f8fafc;
 }
 
@@ -323,8 +320,8 @@
 }
 
 .restore-btn:hover {
-  border-color: #166534;
-  color: #166534;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
 }
 
 .view-all-archived {
@@ -332,7 +329,7 @@
   padding: 12px;
   background: none;
   border: none;
-  color: #166534;
+  color: #6B2A2D;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -360,7 +357,7 @@
 
 .empty-state h3 {
   font-size: 18px;
-  color: #334155;
+  color: #1C1917;
   margin-bottom: 8px;
 }
 
@@ -463,7 +460,7 @@
     opacity: 0;
     transform: translateY(-20px) scale(0.98);
     background-color: #ffedd5; /* Brief amber flash to draw the eye */
-    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+    box-shadow: 0 10px 25px rgba(217, 107, 24, 0.2);
   }
   to {
     opacity: 1;

@@ -11,7 +11,7 @@
 /* Brand Side */
 .login-brand-side {
     flex: 1.2;
-    background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+    background: #6B2A2D ;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -41,7 +41,7 @@
     width: 80px;
     height: 80px;
     background: white;
-    color: #166534;
+    color: #6B2A2D;
     border-radius: 20px;
     font-size: 40px;
     font-weight: 800;
@@ -91,7 +91,7 @@
 .login-box h2 {
     font-size: 32px;
     font-weight: 800;
-    color: #1e293b;
+    color: #1C1917;
     margin-bottom: 8px;
 }
 
@@ -117,7 +117,7 @@
 .input-field label {
     font-size: 14px;
     font-weight: 600;
-    color: #334155;
+    color: #1C1917;
 }
 
 .input-wrapper {
@@ -145,8 +145,8 @@
 }
 
 .input-wrapper input:focus {
-    border-color: #166534;
-    box-shadow: 0 0 0 4px rgba(22, 101, 52, 0.1);
+    border-color: #6B2A2D;
+    box-shadow: 0 0 0 4px rgba(107, 42, 45, 0.1);
 }
 
 .password-toggle {
@@ -178,7 +178,7 @@
 }
 
 .forgot-link {
-    color: #166534;
+    color: #6B2A2D;
     text-decoration: none;
     font-weight: 600;
 }
@@ -189,7 +189,7 @@
 
 /* Button */
 .login-submit-btn {
-    background-color: #166534;
+    background-color: #6B2A2D;
     color: white;
     padding: 16px;
     border-radius: 12px;
@@ -202,9 +202,9 @@
 }
 
 .login-submit-btn:hover {
-    background-color: #14532d;
+    background-color: #4A1D1F;
     transform: translateY(-2px);
-    box-shadow: 0 8px 15px rgba(22, 101, 52, 0.2);
+    box-shadow: 0 8px 15px rgba(107, 42, 45, 0.2);
 }
 
 .footer-note {
@@ -215,7 +215,7 @@
 }
 
 .contact-admin {
-    color: #166534;
+    color: #6B2A2D;
     font-weight: 700;
     cursor: pointer;
 }
@@ -223,8 +223,10 @@
 /* Responsive */
 @media (max-width: 1024px) {
     .login-brand-side {
-        display: none; /* Only show form on mobile */
+        display: none;
+        /* Only show form on mobile */
     }
+
     .login-form-side {
         padding: 20px;
     }

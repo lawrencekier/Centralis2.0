@@ -19,6 +19,8 @@ const Materials = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
   const [dateFilter, setDateFilter] = useState("");
+  const [yearFilter, setYearFilter] = useState("");
+  const [semesterFilter, setSemesterFilter] = useState("");
 
   // === MY UPLOADS STATE ===
   const [myUploads, setMyUploads] = useState([]);
@@ -41,7 +43,10 @@ const Materials = () => {
         search: searchTerm,
         subject: subjectFilter,
         date: dateFilter,
-        category: activeTab
+        category: activeTab,
+        year_level: yearFilter,
+        semester: semesterFilter,
+        status: "approved"
       });
 
       const res = await fetch(`http://localhost:5000/api/materials?${queryParams}`);
@@ -80,7 +85,7 @@ const Materials = () => {
 
   useEffect(() => {
     if (activeView === "browse") fetchMaterials();
-  }, [page, searchTerm, subjectFilter, dateFilter, activeTab, activeView]);
+  }, [page, searchTerm, subjectFilter, dateFilter, activeTab, activeView, yearFilter, semesterFilter]);
 
   useEffect(() => {
     if (activeView === "my-uploads") fetchMyUploads();
@@ -152,7 +157,7 @@ const Materials = () => {
     const t = String(type || '').toLowerCase();
     if (t.includes('pdf')) return <FaFilePdf style={{ color: '#ef4444' }} />;
     if (t.includes('word') || t.includes('doc')) return <FaFileWord style={{ color: '#3b82f6' }} />;
-    if (t.includes('powerpoint') || t.includes('ppt') || t.includes('presentation')) return <FaFilePowerpoint style={{ color: '#f97316' }} />;
+    if (t.includes('powerpoint') || t.includes('ppt') || t.includes('presentation')) return <FaFilePowerpoint style={{ color: '#D96B18' }} />;
     return <FaFileAlt style={{ color: '#64748b' }} />;
   };
 
@@ -241,14 +246,34 @@ const Materials = () => {
                     <input type="text" placeholder="Search by filename..." value={searchTerm}
                       onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }} />
                   </div>
-                  <div className="acad-res-menu-anchor" style={{ display: 'flex', gap: '14px', minWidth: 'auto', flex: '1' }}>
-                    <div className="acad-res-search-box" style={{ flex: '1' }}>
+                  <div className="acad-res-menu-anchor" style={{ display: 'flex', gap: '14px', minWidth: 'auto', flex: '1', flexWrap: 'wrap' }}>
+                    <div className="acad-res-search-box" style={{ flex: '1', minWidth: '140px' }}>
                       <FaFilter style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
                       <input type="text" placeholder="Filter by Subject..." value={subjectFilter}
                         style={{ paddingLeft: '42px' }}
                         onChange={(e) => { setSubjectFilter(e.target.value); setPage(1); }} />
                     </div>
-                    <div className="acad-res-search-box" style={{ flex: '1' }}>
+                    <select
+                      value={yearFilter}
+                      onChange={(e) => { setYearFilter(e.target.value); setPage(1); }}
+                      className="acad-filter-select"
+                    >
+                      <option value="">All Year Levels</option>
+                      <option value="1st Year">1st Year</option>
+                      <option value="2nd Year">2nd Year</option>
+                      <option value="3rd Year">3rd Year</option>
+                      <option value="4th Year">4th Year</option>
+                    </select>
+                    <select
+                      value={semesterFilter}
+                      onChange={(e) => { setSemesterFilter(e.target.value); setPage(1); }}
+                      className="acad-filter-select"
+                    >
+                      <option value="">All Semesters</option>
+                      <option value="1st Semester">1st Semester</option>
+                      <option value="2nd Semester">2nd Semester</option>
+                    </select>
+                    <div className="acad-res-search-box" style={{ flex: '1', minWidth: '140px' }}>
                       <input type="date" value={dateFilter} style={{ paddingLeft: '14px' }}
                         onChange={(e) => { setDateFilter(e.target.value); setPage(1); }} />
                     </div>
@@ -261,6 +286,8 @@ const Materials = () => {
                       <tr>
                         <th>FILE DETAILS</th>
                         <th>SUBJECT</th>
+                        <th>YEAR LEVEL</th>
+                        <th>SEMESTER</th>
                         <th>UPLOADED BY</th>
                         <th>UPLOAD DATE</th>
                         <th style={{ textAlign: 'right' }}>ACTIONS</th>
@@ -268,9 +295,9 @@ const Materials = () => {
                     </thead>
                     <tbody>
                       {loading ? (
-                        <tr><td colSpan="5" style={{ textAlign: 'center', padding: '40px 0' }}>Loading data...</td></tr>
+                        <tr><td colSpan="7" style={{ textAlign: 'center', padding: '40px 0' }}>Loading data...</td></tr>
                       ) : materials.length === 0 ? (
-                        <tr><td colSpan="5" style={{ textAlign: 'center', padding: '40px 0' }}>No {activeTab} found.</td></tr>
+                        <tr><td colSpan="7" style={{ textAlign: 'center', padding: '40px 0' }}>No {activeTab} found.</td></tr>
                       ) : (
                         materials.map((item, index) => (
                           <tr key={item.submission_id || item.id || index}>
@@ -278,18 +305,20 @@ const Materials = () => {
                               <div className="acad-res-file-cell">
                                 <div style={{ background: '#fef2f2', color: '#ef4444', padding: '8px', borderRadius: '8px', display: 'flex' }}><FaFilePdf /></div>
                                 <div>
-                                  <p style={{ margin: 0, fontWeight: '600', color: '#1e293b' }}>{item.title || item.file_name}</p>
+                                  <p style={{ margin: 0, fontWeight: '600', color: '#1C1917' }}>{item.title || item.file_name}</p>
                                   <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#64748b' }}>{item.document_type}</p>
                                 </div>
                               </div>
                             </td>
                             <td><span className="acad-res-subject-tag">{item.subject || "N/A"}</span></td>
+                            <td><span className="acad-res-year-tag">{item.year_level || "N/A"}</span></td>
+                            <td><span className="acad-res-semester-tag">{item.semester || "N/A"}</span></td>
                             <td style={{ color: '#475569', fontWeight: '500' }}>{item.uploader_name || 'Unknown'}</td>
                             <td>{new Date(item.created_at).toLocaleDateString()}</td>
                             <td>
                               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', alignItems: 'center' }}>
                                 <a href={item.file_url} target="_blank" rel="noreferrer"
-                                  style={{ textDecoration: 'none', color: '#166534', fontWeight: '600', fontSize: '14px', paddingRight: '8px' }}>View</a>
+                                  style={{ textDecoration: 'none', color: '#6B2A2D', fontWeight: '600', fontSize: '14px', paddingRight: '8px' }}>View</a>
                                 <button onClick={(e) => handleDownload(e, item)}
                                   className="acad-res-btn-download"
                                   style={{ padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#475569' }}
@@ -321,7 +350,7 @@ const Materials = () => {
                 {/* Stats */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '24px' }}>
                   <div className="acad-upload-stat-card">
-                    <FaCloudUploadAlt style={{ fontSize: '22px', color: '#166534' }} />
+                    <FaCloudUploadAlt style={{ fontSize: '22px', color: '#6B2A2D' }} />
                     <div><h4>{uploadStats.total}</h4><p>Total Uploads</p></div>
                   </div>
                   <div className="acad-upload-stat-card">
@@ -329,7 +358,7 @@ const Materials = () => {
                     <div><h4>{uploadStats.approved}</h4><p>Approved</p></div>
                   </div>
                   <div className="acad-upload-stat-card">
-                    <FaClock style={{ fontSize: '22px', color: '#f59e0b' }} />
+                    <FaClock style={{ fontSize: '22px', color: '#D96B18' }} />
                     <div><h4>{uploadStats.pending}</h4><p>Pending</p></div>
                   </div>
                 </div>
@@ -381,7 +410,7 @@ const Materials = () => {
                                     {getFileIcon(item.file_type)}
                                   </div>
                                   <div>
-                                    <p style={{ margin: 0, fontWeight: '600', color: '#1e293b' }}>{item.title}</p>
+                                    <p style={{ margin: 0, fontWeight: '600', color: '#1C1917' }}>{item.title}</p>
                                     <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#64748b' }}>{item.document_type || item.category}</p>
                                   </div>
                                 </div>
@@ -396,7 +425,7 @@ const Materials = () => {
                               <td>
                                 <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
                                   <button onClick={() => openViewModal(item)}
-                                    style={{ padding: '8px 14px', background: '#166534', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '13px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    style={{ padding: '8px 14px', background: '#6B2A2D', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '13px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                     <FaEye /> View
                                   </button>
                                   <button onClick={(e) => handleDownload(e, item)}
@@ -497,11 +526,11 @@ const Materials = () => {
               {/* Actions */}
               <div style={{ display: 'flex', gap: '12px', marginTop: '20px' }}>
                 <a href={viewItem.file_url} target="_blank" rel="noreferrer"
-                  style={{ flex: 1, padding: '12px', background: '#166534', color: 'white', textDecoration: 'none', borderRadius: '12px', textAlign: 'center', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  style={{ flex: 1, padding: '12px', background: '#6B2A2D', color: 'white', textDecoration: 'none', borderRadius: '12px', textAlign: 'center', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                   <FaEye /> Open Full Screen
                 </a>
                 <button onClick={(e) => handleDownload(e, viewItem)}
-                  style={{ flex: 1, padding: '12px', background: '#e2e8f0', color: '#334155', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  style={{ flex: 1, padding: '12px', background: '#e2e8f0', color: '#1C1917', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                   <FaDownload /> Download
                 </button>
               </div>

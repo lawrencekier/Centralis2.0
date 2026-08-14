@@ -2,9 +2,11 @@ import React, { useState, useEffect } from "react";
 import "./Style/F-Profile.css";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../Context/AuthContext.jsx";
+import { useAlert } from './AlertModal';
 
 const ProfilePage = () => {
   const { user } = useAuth();
+  const showAlert = useAlert();
   const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -79,7 +81,7 @@ const ProfilePage = () => {
       // 3. Handle Password Change (Optional)
       if (formData.newPassword) {
         if (formData.newPassword !== formData.confirmPassword) {
-          alert("New passwords do not match!");
+          showAlert("New passwords do not match!", "error");
           setLoading(false);
           return;
         }
@@ -91,9 +93,9 @@ const ProfilePage = () => {
         if (passwordError) throw passwordError;
       }
 
-      alert("Profile updated successfully!");
+      showAlert("Profile updated successfully!", "success");
     } catch (error) {
-      alert("Error updating profile: " + error.message);
+      showAlert("Error updating profile: " + error.message, "error");
     } finally {
       setLoading(false);
       setFormData(prev => ({ ...prev, currentPassword: "", newPassword: "", confirmPassword: "" }));
@@ -110,7 +112,7 @@ const ProfilePage = () => {
           <div className="profile-info-card-inner">
             <div className="profile-image-wrapper">
               <img 
-                src={`https://ui-avatars.com/api/?name=${formData.firstName}+${formData.lastName}&background=1B5E20&color=fff&size=200`} 
+                src={`https://ui-avatars.com/api/?name=${formData.firstName}+${formData.lastName}&background=6B2A2D&color=fff&size=200`} 
                 alt="Profile" 
                 className="profile-user-image"
               />

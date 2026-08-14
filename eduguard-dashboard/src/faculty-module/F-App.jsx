@@ -8,10 +8,12 @@ import MyDownload from "../Component/F-MyDownload.jsx";
 import Requirement from "../Component/F-Requirement.jsx";
 import Notification from "../Component/F-Notification.jsx"; 
 import Profile from "../Component/F-Profile.jsx";  
+import GlobalRequirementPopup from "../Component/GlobalRequirementPopup.jsx";
 
 function App() {
   return (
       <div className="app-layout">
+        <GlobalRequirementPopup />
 
         {/* Sidebar */}
         <Sidebar />

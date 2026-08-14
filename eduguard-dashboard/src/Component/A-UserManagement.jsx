@@ -8,8 +8,10 @@ import {
   FaBell,
   FaEye
 } from 'react-icons/fa';
+import { useAlert } from './AlertModal';
 
 const UserManagement = () => {
+  const showAlert = useAlert();
   const [users, setUsers] = useState([]);
   const [newEmail, setNewEmail] = useState("");
   const [selectedRole, setSelectedRole] = useState("instructor");
@@ -54,14 +56,14 @@ const UserManagement = () => {
       if (!res.ok) throw new Error(data.error);
 
       // ✅ INFORM THE ADMIN THAT THE EMAIL WAS SENT
-      alert(`✅ Success! An invitation email has been sent to ${newEmail}.`);
+      showAlert(`An invitation email has been sent to ${newEmail}.`, "success", "Success!");
 
       setShowModal(false);
       setNewEmail("");
       fetchUsers(); // Refresh the list
 
     } catch (err) {
-      alert("❌ " + err.message);
+      showAlert(err.message, "error");
     }
   };
 
@@ -93,9 +95,7 @@ const UserManagement = () => {
         <div className="header-left">
           <h2 style={{
             fontSize: '28px', fontWeight: 700,
-            background: 'linear-gradient(135deg, #166534, #14532d)',
-            WebkitBackgroundClip: 'text', backgroundClip: 'text',
-            color: 'transparent', margin: 0
+            color: '#6B2A2D', margin: 0
           }}>User Management</h2>
           <p style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>Manage system access and roles</p>
         </div>
@@ -237,7 +237,7 @@ const UserManagement = () => {
         <div className="modal-overlay" onClick={() => setViewUser(null)}>
           <div className="modal-box" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '480px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
-              <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, #166534, #14532d)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 700, flexShrink: 0 }}>
+              <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#6B2A2D', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', fontWeight: 700, flexShrink: 0 }}>
                 {(viewUser.first_name || viewUser.display_name || viewUser.email || '?').charAt(0).toUpperCase()}
               </div>
               <div>
@@ -256,7 +256,7 @@ const UserManagement = () => {
               ].map((item, i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: '1px solid #f1f5f9' }}>
                   <span style={{ fontSize: '13px', color: '#64748b', fontWeight: 500 }}>{item.label}</span>
-                  <span style={{ fontSize: '14px', color: '#1e293b', fontWeight: 600, textTransform: 'capitalize' }}>{item.value}</span>
+                  <span style={{ fontSize: '14px', color: '#1C1917', fontWeight: 600, textTransform: 'capitalize' }}>{item.value}</span>
                 </div>
               ))}
             </div>

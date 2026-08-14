@@ -11,7 +11,7 @@
 .settings-header h2 {
     font-size: 22px;
     font-weight: 700;
-    color: #1e293b;
+    color: #1C1917;
     margin-bottom: 20px;
 }
 
@@ -28,7 +28,7 @@
 .settings-section h3 {
     font-size: 16px;
     margin-bottom: 24px;
-    color: #1e293b;
+    color: #1C1917;
 }
 
 .divider {
@@ -77,7 +77,7 @@
 
 .drag-drop-zone:hover {
     background-color: #f1f5f9;
-    border-color: #166534;
+    border-color: #6B2A2D;
 }
 
 /* Config Rows */
@@ -108,7 +108,7 @@
 }
 
 .btn-primary {
-    background-color: #14532d;
+    background-color: #4A1D1F;
     color: white;
     padding: 12px 30px;
     border-radius: 8px;

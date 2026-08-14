@@ -26,7 +26,7 @@
 .freq-header-left h1 {
   font-size: 22px;
   font-weight: 700;
-  background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+  background-color: #6B2A2D;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -58,7 +58,7 @@
 
 .freq-notification-btn:hover {
   background: #f1f5f9;
-  color: #2E7D32;
+  color: #850101;
 }
 
 .freq-header-user {
@@ -84,7 +84,7 @@
 .freq-header-user-name {
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
 }
 
 .freq-header-user-role {
@@ -139,12 +139,12 @@
 
 .freq-stat-icon.completed {
   background: #e8f5e9;
-  color: #2E7D32;
+  color: #187333;
 }
 
 .freq-stat-icon.pending-status {
   background: #fff3e0;
-  color: #ed6c02;
+  color: #D96B18;
 }
 
 .freq-stat-icon.overdue-status {
@@ -155,7 +155,7 @@
 .freq-stat-info h3 {
   font-size: 28px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0;
   line-height: 1.2;
 }
@@ -190,14 +190,14 @@
 }
 
 .freq-tab-btn:hover {
-  border-color: #2E7D32;
-  color: #2E7D32;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
   background: #f8faf8;
 }
 
 .freq-tab-btn.active {
-  background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
-  border-color: #2E7D32;
+  background-color: #6B2A2D;
+  border-color: #6B2A2D;
   color: white;
 }
 
@@ -253,19 +253,19 @@
 }
 
 .freq-category-dot.freq-dot-pending {
-  background: #ed6c02;
+  background: #D96B18;
   box-shadow: 0 0 0 1.5px #fff3e0;
 }
 
 .freq-category-dot.freq-dot-completed {
-  background: #2E7D32;
+  background: #187333;
   box-shadow: 0 0 0 1.5px #e8f5e9;
 }
 
 .freq-category-title h3 {
   font-size: 15px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0;
 }
 
@@ -316,7 +316,7 @@
 
 .freq-item-icon.freq-completed-icon {
   background: #e8f5e9;
-  color: #2E7D32;
+  color: #187333;
 }
 
 /* Item Details */
@@ -328,7 +328,7 @@
 .freq-item-name {
   font-size: 14px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
   margin-bottom: 5px;
   display: flex;
   align-items: center;
@@ -374,11 +374,11 @@
 }
 
 .freq-meta-text.freq-due-date {
-  color: #ed6c02;
+  color: #D96B18;
 }
 
 .freq-meta-text.freq-submitted {
-  color: #2E7D32;
+  color: #187333;
 }
 
 .freq-item-description {
@@ -398,7 +398,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 18px;
-  background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+  background-color: #6B2A2D;
   color: white;
   border: none;
   border-radius: 8px;
@@ -420,7 +420,7 @@
   gap: 6px;
   padding: 5px 14px;
   background: #e8f5e9;
-  color: #2E7D32;
+  color: #187333;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
@@ -439,7 +439,7 @@
 
 .freq-empty-state h3 {
   font-size: 18px;
-  color: #0f172a;
+  color: #1C1917;
   margin-bottom: 8px;
 }
 
@@ -502,7 +502,7 @@
 .freq-modal-header h3 {
   font-size: 20px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0;
 }
 
@@ -556,7 +556,7 @@
 
 .freq-meta-value {
   font-size: 14px;
-  color: #0f172a;
+  color: #1C1917;
   font-weight: 500;
 }
 
@@ -586,7 +586,7 @@
 }
 
 .freq-file-dropzone:hover {
-  border-color: #2E7D32;
+  border-color: #187333;
   background: #f8faf8;
 }
 
@@ -597,13 +597,13 @@
 
 .freq-upload-icon {
   font-size: 48px;
-  color: #2E7D32;
+  color: #187333;
   margin-bottom: 12px;
 }
 
 .freq-dropzone-inner h4 {
   margin: 0 0 8px 0;
-  color: #0f172a;
+  color: #1C1917;
   font-size: 16px;
 }
 
@@ -631,7 +631,7 @@
   padding: 8px 16px;
   background: #e8f5e9;
   border-radius: 8px;
-  color: #166534;
+  color: #6B2A2D;
   font-weight: 600;
   font-size: 13px;
   width: fit-content;
@@ -676,13 +676,89 @@
 }
 
 .freq-btn-submit {
-  background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+  background-color: #6B2A2D;
   color: white;
 }
 
 .freq-btn-submit:hover {
   transform: translateY(-1px);
   box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+}
+
+/* Modal Select Fields (Year / Semester / Subject) */
+.freq-modal-selects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.freq-modal-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.freq-modal-select-group.freq-select-full {
+  grid-column: 1 / -1;
+}
+
+.freq-modal-select-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.freq-modal-select-group select {
+  padding: 11px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: #1C1917;
+  background: #fafbfc;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.freq-modal-select-group select:focus {
+  border-color: #187333;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+  background-color: #ffffff;
+}
+
+.freq-modal-select-group select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #f1f5f9;
+}
+
+.freq-modal-close-icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 20px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.freq-modal-close-icon:hover {
+  color: #dc2626;
+  background: #fef2f2;
 }
 
 /* Responsive Design */
@@ -774,4 +850,20 @@
   .freq-btn-cancel, .freq-btn-submit {
     width: 100%;
   }
+}
+
+/* === ACADEMIC PERIOD BADGE === */
+.freq-period-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #fef2f2, #fff1f2);
+  border: 1px solid #fecdd3;
+  color: #6B2A2D;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
 }

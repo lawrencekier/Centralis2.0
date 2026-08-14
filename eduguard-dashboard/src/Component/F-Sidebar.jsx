@@ -9,6 +9,9 @@ import {
   FaBars, FaArrowLeft, FaCheckCircle
 } from "react-icons/fa";
 
+import LogoutModal from './LogoutModal';
+import logoImage from '../assets/logo.jpg';
+
 const Sidebar = () => {
   const { signOut } = useAuth(); // Now correctly receives the function
   const location = useLocation();
@@ -16,6 +19,7 @@ const Sidebar = () => {
   
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 992);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   
   const [userProfile, setUserProfile] = useState({
     displayName: "Loading...",
@@ -71,13 +75,15 @@ const Sidebar = () => {
     fetchUserProfile();
   }, []);
 
-  // Logout Handler
-  const handleLogout = async (e) => {
+  // Logout Handlers
+  const handleLogoutClick = (e) => {
     e.preventDefault();
-    if (window.confirm("Are you sure you want to logout?")) {
-      await signOut(); // Triggers the function in AuthContext
-      navigate("/", { replace: true });
-    }
+    setShowLogoutModal(true);
+  };
+
+  const confirmLogout = async () => {
+    await signOut(); // Triggers the function in AuthContext
+    navigate("/", { replace: true });
   };
 
   // Responsive UI Logic
@@ -115,7 +121,7 @@ const Sidebar = () => {
         <div className="sidebar-content">
           
           <div className="sidebar-header">
-            <div className="logo-box"><FaGraduationCap /></div>
+            <img src={logoImage} alt="Centralis Logo" style={{ width: '45px', height: '45px', borderRadius: '14px', objectFit: 'cover', flexShrink: 0 }} />
             <div>
               <h2>CENTRALIS</h2>
               <p>Faculty Module</p>
@@ -146,7 +152,7 @@ const Sidebar = () => {
           </div>
 
           {/* Clicking this entire card triggers the logout logic */}
-          <button type="button" className="user-card-logout" onClick={handleLogout}>
+          <button type="button" className="user-card-logout" onClick={handleLogoutClick}>
             <div className="avatar">{userProfile.initials}</div>
             <div className="user-info">
               <h4>{userProfile.displayName}</h4>
@@ -160,6 +166,11 @@ const Sidebar = () => {
 
         </div>
       </div>
+      <LogoutModal 
+        isOpen={showLogoutModal} 
+        onCancel={() => setShowLogoutModal(false)} 
+        onConfirm={confirmLogout} 
+      />
     </>
   );
 };

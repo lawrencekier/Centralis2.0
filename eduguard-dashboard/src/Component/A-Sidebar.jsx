@@ -14,23 +14,28 @@ import {
   FaCheckCircle,
   FaRegCheckSquare // Added icon for Checklist
 } from "react-icons/fa";
+import LogoutModal from './LogoutModal';
+import logoImage from '../assets/logo.jpg';
 
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const { user, signOut } = useAuth(); 
   const navigate = useNavigate();
 
   const toggleSidebar = () => setIsOpen(!isOpen);
 
-  const handleLogout = async (e) => {
+  const handleLogoutClick = (e) => {
     e.preventDefault();
-    if (window.confirm("Are you sure you want to logout?")) {
-      try {
-        await signOut(); 
-        navigate("/", { replace: true });
-      } catch (error) {
-        console.error("Logout failed:", error.message);
-      }
+    setShowLogoutModal(true);
+  };
+
+  const confirmLogout = async () => {
+    try {
+      await signOut(); 
+      navigate("/", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error.message);
     }
   };
 
@@ -63,9 +68,9 @@ const Sidebar = () => {
           
           {/* Header */}
           <div className="sidebar-header">
-            <div className="logo-box">E</div>
+            <img src={logoImage} alt="Centralis Logo" style={{ width: '45px', height: '45px', borderRadius: '14px', objectFit: 'cover', flexShrink: 0 }} />
             <div>
-              <h2>EduGuard</h2>
+              <h2>CENTRALIS</h2>
               <p>Admin Portal</p>
             </div>
           </div>
@@ -121,7 +126,7 @@ const Sidebar = () => {
           </div>
 
           {/* Card Logout Button */}
-          <button type="button" className="user-card-logout" onClick={handleLogout}>
+          <button type="button" className="user-card-logout" onClick={handleLogoutClick}>
             <div className="avatar">{initials}</div>
             <div className="user-info">
               <h4>{displayName}</h4>
@@ -134,6 +139,11 @@ const Sidebar = () => {
           </button>
         </div>
       </aside>
+      <LogoutModal 
+        isOpen={showLogoutModal} 
+        onCancel={() => setShowLogoutModal(false)} 
+        onConfirm={confirmLogout} 
+      />
     </>
   );
 };

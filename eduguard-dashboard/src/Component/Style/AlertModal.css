@@ -1,0 +1,146 @@
+/* ==========================================================================
+   AlertModal.css — Global Alert Modal Styles
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@keyframes alertOverlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes alertBoxPop {
+  from { opacity: 0; transform: scale(0.85) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.global-alert-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: alertOverlayFadeIn 0.2s ease;
+  padding: 20px;
+}
+
+.global-alert-box {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+  animation: alertBoxPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Icon Ring */
+.global-alert-icon-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.global-alert-ring-success {
+  background: #ffe4e6;
+  color: #6B2A2D;
+}
+
+.global-alert-ring-error {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.global-alert-ring-warning {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.global-alert-ring-info {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+/* Title */
+.global-alert-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1C1917;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Message */
+.global-alert-message {
+  margin: 4px 0 20px;
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+  font-family: 'Inter', sans-serif;
+  max-height: 200px;
+  overflow-y: auto;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* Button */
+.global-alert-btn {
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+  color: white;
+}
+
+.global-alert-btn:hover {
+  transform: translateY(-1px);
+}
+
+.global-alert-btn-success {
+  background-color: #6B2A2D;
+  box-shadow: 0 4px 14px rgba(107, 42, 45, 0.3);
+}
+
+.global-alert-btn-error {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
+}
+
+.global-alert-btn-warning {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+}
+
+.global-alert-btn-info {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.global-alert-btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .global-alert-box {
+    padding: 28px 20px 24px;
+    max-width: 340px;
+  }
+}

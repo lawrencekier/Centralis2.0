@@ -166,7 +166,9 @@ app.get("/api/materials", async (req, res) => {
   const search = req.query.search || "";
   const subject = req.query.subject || "";
   const date = req.query.date || "";
-  const category = req.query.category || "materials"; 
+  const category = req.query.category || "materials";
+  const year_level = req.query.year_level || "";
+  const semester = req.query.semester || "";
 
   const start = (page - 1) * limit;
   const end = start + limit - 1;
@@ -180,6 +182,9 @@ app.get("/api/materials", async (req, res) => {
 
     if (search) query = query.ilike("title", `%${search}%`);
     if (subject) query = query.ilike("subject", `%${subject}%`);
+    if (year_level) query = query.eq("year_level", year_level);
+    if (semester) query = query.eq("semester", semester);
+    if (req.query.status) query = query.eq("approval_status", req.query.status);
     if (date) query = query.gte("created_at", `${date}T00:00:00.000Z`).lte("created_at", `${date}T23:59:59.999Z`);
 
     const { data, count, error } = await query.range(start, end);
@@ -206,7 +211,7 @@ app.post("/upload-material", upload.single("file"), async (req, res) => {
   try {
     const { 
       subject, document_type, version, academic_year, school_year, 
-      semester, description, userId, category, requirement_id 
+      semester, year_level, description, userId, category, requirement_id 
     } = req.body;
     
     const file = req.file;
@@ -284,6 +289,7 @@ app.post("/upload-material", upload.single("file"), async (req, res) => {
       document_type: document_type,
       school_year: school_year,
       semester: semester,
+      year_level: year_level || null,
       file_type: file.mimetype,
       file_size: file.size,
       submission_status: "submitted", 
@@ -337,6 +343,15 @@ app.get("/requirements", async (req, res) => {
 app.post("/requirements", async (req, res) => {
   const { requirement_name, category, needs_approval, semester_based, due_date, auto_reminders, assigned_roles, assigned_users } = req.body;
   try {
+    // Auto-attach the currently active academic period
+    let activePeriodId = null;
+    const { data: activePeriod } = await supabase
+      .from("academic_periods")
+      .select("id")
+      .eq("is_active", true)
+      .single();
+    if (activePeriod) activePeriodId = activePeriod.id;
+
     const { data, error } = await supabase.from("requirements").insert([{
         requirement_name, category,
         needs_approval: needs_approval === "true" || needs_approval === true,
@@ -345,7 +360,8 @@ app.post("/requirements", async (req, res) => {
         auto_reminders: auto_reminders === "true" || auto_reminders === true,
         assigned_roles: assigned_roles || ['instructor', 'lead_instructor'],
         assigned_users: assigned_users || [],
-        active: true, 
+        active: true,
+        academic_period_id: activePeriodId
     }]).select();
     
     if (error) throw error;
@@ -466,7 +482,7 @@ app.put("/requirements/bulk-deadline", async (req, res) => {
 // 6. COMPLIANCE CHECKLIST & APPROVAL MATRIX
 // ==========================================================================
 app.get("/api/compliance-checklist", async (req, res) => {
-  const { semester, school_year } = req.query;
+  const { semester, school_year, academic_period_id } = req.query;
 
   try {
     const { data: teachers, error: teachersError } = await supabase
@@ -476,11 +492,16 @@ app.get("/api/compliance-checklist", async (req, res) => {
 
     if (teachersError) throw teachersError;
 
-    const { data: requirements, error: reqsError } = await supabase
+    let reqQuery = supabase
       .from("requirements")
-      .select("*")
+      .select("*, academic_periods(id, academic_year, semester, is_active, status)")
       .eq("active", true);
 
+    if (academic_period_id) {
+      reqQuery = reqQuery.eq("academic_period_id", academic_period_id);
+    }
+
+    const { data: requirements, error: reqsError } = await reqQuery;
     if (reqsError) throw reqsError;
 
     let query = supabase
@@ -494,7 +515,13 @@ app.get("/api/compliance-checklist", async (req, res) => {
     const { data: submissions, error: subsError } = await query;
     if (subsError) throw subsError;
 
-    res.json({ teachers, requirements, submissions });
+    // Fetch all academic periods for the filter dropdown
+    const { data: periods } = await supabase
+      .from("academic_periods")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    res.json({ teachers, requirements, submissions, academic_periods: periods || [] });
   } catch (err) {
     console.error("🔥 Compliance Engine Error:", err.message);
     res.status(500).json({ error: err.message });
@@ -552,7 +579,7 @@ app.post("/api/submissions/review", async (req, res) => {
 // ==========================================================================
 app.put("/api/submissions/replace-file", upload.single("file"), async (req, res) => {
   try {
-    const { submission_id, userId, category, school_year, semester } = req.body;
+    const { submission_id, userId, category, school_year, semester, year_level, subject } = req.body;
     const file = req.file;
 
     if (!file) return res.status(400).json({ error: "No file uploaded" });
@@ -621,7 +648,10 @@ app.put("/api/submissions/replace-file", upload.single("file"), async (req, res)
         public_id: cloudData.public_id,
         file_type: file.mimetype,
         file_size: file.size,
-        approval_status: "pending"
+        approval_status: "pending",
+        semester: semester || null,
+        year_level: year_level || null,
+        subject: subject || null
       })
       .eq("id", submission_id);
 
@@ -860,6 +890,81 @@ app.get("/api/proxy-pdf", async (req, res) => {
     res.send(buffer);
   } catch (err) {
     console.error("🔥 PDF Proxy Error:", err.message);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ==========================================================================
+// 12. ACADEMIC PERIODS MANAGEMENT
+// ==========================================================================
+app.get("/api/academic-periods", async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from("academic_periods")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    res.json(data || []);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/api/academic-periods/active", async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from("academic_periods")
+      .select("*")
+      .eq("is_active", true)
+      .single();
+    if (error && error.code !== "PGRST116") throw error; // PGRST116 = no rows
+    res.json(data || null);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/api/academic-periods", async (req, res) => {
+  const { academic_year, semester } = req.body;
+  if (!academic_year || !semester) {
+    return res.status(400).json({ error: "academic_year and semester are required" });
+  }
+
+  try {
+    // 1. Deactivate ALL previous periods
+    const { error: deactivateError } = await supabase
+      .from("academic_periods")
+      .update({ is_active: false, status: "Completed" })
+      .eq("is_active", true);
+
+    if (deactivateError) throw deactivateError;
+
+    // 2. Create the new active period
+    const { data, error } = await supabase
+      .from("academic_periods")
+      .insert([{
+        academic_year,
+        semester,
+        is_active: true,
+        status: "Active"
+      }])
+      .select();
+
+    if (error) throw error;
+
+    // 3. Backfill: assign all currently active requirements to this new period
+    const newPeriodId = data[0].id;
+    const { error: backfillError } = await supabase
+      .from("requirements")
+      .update({ academic_period_id: newPeriodId })
+      .eq("active", true)
+      .is("academic_period_id", null);
+
+    if (backfillError) console.error("Backfill warning (non-fatal):", backfillError.message);
+
+    res.json({ message: "New academic period created successfully!", data: data[0] });
+  } catch (err) {
+    console.error("🔥 Academic Period Error:", err.message);
     res.status(500).json({ error: err.message });
   }
 });

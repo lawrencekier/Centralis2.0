@@ -66,9 +66,7 @@ const LogHistory = () => {
         <div className="header-left">
           <h2 style={{
             fontSize: '28px', fontWeight: 700,
-            background: 'linear-gradient(135deg, #166534, #14532d)',
-            WebkitBackgroundClip: 'text', backgroundClip: 'text',
-            color: 'transparent', margin: 0
+            color: '#6B2A2D', margin: 0
           }}>Log History</h2>
           <p style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>Monitor system activities and audit logs</p>
         </div>

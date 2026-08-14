@@ -43,13 +43,42 @@ const Notifications = () => {
 
         if (!reqs) return;
 
-        // Collect all deadline notifications to add at once
-        const newDeadlineNotifs = [];
+        // Collect all deadline and new requirement notifications to add at once
+        const newNotifs = [];
         reqs.forEach(req => {
-          const isRoleAssigned = !req.assigned_roles || req.assigned_roles.length === 0 || req.assigned_roles.includes(user.role);
+          const roleStr = user.role || user.user_metadata?.role;
+          const isRoleAssigned = !req.assigned_roles || req.assigned_roles.length === 0 || req.assigned_roles.includes(roleStr);
           const isUserAssigned = req.assigned_users && req.assigned_users.includes(user.id);
           if (!isRoleAssigned && !isUserAssigned) return;
 
+          // 1. Check for New Requirements (created within last 7 days)
+          const createdDate = new Date(req.created_at);
+          const isRecentlyCreated = (today - createdDate) / (1000 * 60 * 60 * 24) <= 7;
+          
+          if (isRecentlyCreated) {
+            const newReqId = `new-req-${req.requirement_id}`;
+            newNotifs.push({
+              id: newReqId,
+              title: "📋 New Requirement Added",
+              message: `A new requirement "${req.requirement_name}" was added to ${(req.category || '').replace('_', ' ')}.`,
+              time: "Recently",
+              timestamp: req.created_at,
+              type: "info",
+              iconBg: "info",
+              borderColor: "info",
+              isRead: false,
+              isArchived: false,
+              isNew: true,
+              actionLink: "/requirement",
+              details: {
+                requirement: req.requirement_name,
+                category: (req.category || '').replace('_', ' '),
+                dueDate: req.due_date ? new Date(req.due_date).toLocaleString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) : 'Not specified'
+              }
+            });
+          }
+
+          // 2. Check for Deadlines due today
           if (!req.due_date) return;
           const dueDate = new Date(req.due_date);
           const dueDateStr = dueDate.toISOString().split('T')[0];
@@ -57,7 +86,7 @@ const Notifications = () => {
           if (dueDateStr === todayStr) {
             const deadlineId = `deadline-${req.requirement_id}-${todayStr}`;
             const deadlineTime = dueDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-            newDeadlineNotifs.push({
+            newNotifs.push({
               id: deadlineId,
               title: "⏰ Deadline Today!",
               message: `"${req.requirement_name}" in ${(req.category || '').replace('_', ' ')} is due today at ${deadlineTime}. Submit now to avoid being marked overdue.`,
@@ -75,19 +104,19 @@ const Notifications = () => {
               details: {
                 requirement: req.requirement_name,
                 category: (req.category || '').replace('_', ' '),
-                dueDate: dueDate.toLocaleString()
+                dueDate: dueDate.toLocaleString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })
               }
             });
           }
         });
 
-        if (newDeadlineNotifs.length > 0) {
+        if (newNotifs.length > 0) {
           setNotifications(prev => {
             // Filter out any that already exist in prev
             const existingIds = new Set(prev.map(n => n.id));
-            const toAdd = newDeadlineNotifs.filter(n => !existingIds.has(n.id));
+            const toAdd = newNotifs.filter(n => !existingIds.has(n.id));
             if (toAdd.length === 0) return prev;
-            return [...toAdd, ...prev];
+            return [...toAdd, ...prev].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
           });
         }
       } catch (err) {
@@ -95,6 +124,72 @@ const Notifications = () => {
       }
     };
     checkDeadlines();
+  }, [user]);
+
+  // ═══════════════════════════════════════════════
+  // SUPABASE REALTIME: Listen for DB-triggered notifications
+  // This is the FIX for the notification bug on Render.
+  // The DB trigger (notify_on_new_requirement) inserts rows into
+  // the notifications table. Supabase Realtime delivers them
+  // independently of WebSocket/Socket.io.
+  // ═══════════════════════════════════════════════
+  useEffect(() => {
+    if (!user) return;
+
+    const channel = supabase
+      .channel('notifications-realtime')
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'notifications',
+          filter: `user_id=eq.${user.id}`
+        },
+        (payload) => {
+          console.log("🔔 Supabase Realtime notification received:", payload);
+          const row = payload.new;
+
+          const realtimeNotif = {
+            id: `rt-${row.id}`,
+            title: row.title,
+            message: row.message,
+            time: "Just now",
+            timestamp: row.created_at,
+            type: row.type || "info",
+            iconBg: row.type || "info",
+            borderColor: row.type || "info",
+            isRead: false,
+            isArchived: false,
+            isNew: true,
+            actionLink: "/requirement",
+            details: {
+              category: (row.category || '').replace('_', ' ')
+            }
+          };
+
+          setNotifications(prev => {
+            // Prevent duplicate if same DB notification already exists
+            const exists = prev.some(n => n.id === realtimeNotif.id);
+            if (exists) return prev;
+            
+            // Also prevent duplicates from Socket.io by matching title + message within 10s
+            const recentDup = prev.find(n =>
+              n.title === realtimeNotif.title &&
+              n.message === realtimeNotif.message &&
+              (Date.now() - new Date(n.timestamp).getTime()) < 10000
+            );
+            if (recentDup) return prev;
+
+            return [realtimeNotif, ...prev];
+          });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [user]);
 
   const userRef = useRef(user?.id);
@@ -340,7 +435,7 @@ const Notifications = () => {
                 <h3>Active Inbox</h3>
                 {unreadCount > 0 && (
                   <span style={{
-                    background: '#166534', color: 'white', fontSize: '11px',
+                    background: '#6B2A2D', color: 'white', fontSize: '11px',
                     fontWeight: 700, padding: '2px 8px', borderRadius: '12px'
                   }}>{unreadCount} new</span>
                 )}
@@ -394,14 +489,14 @@ const Notifications = () => {
                         {notification.details.requirement && (
                           <div style={{ display: 'flex', gap: '8px', marginBottom: '4px' }}>
                             <span style={{ color: '#64748b', minWidth: '80px' }}>Requirement:</span>
-                            <span style={{ color: '#1e293b', fontWeight: 600 }}>{notification.details.requirement}</span>
+                            <span style={{ color: '#1C1917', fontWeight: 600 }}>{notification.details.requirement}</span>
                           </div>
                         )}
                         {notification.details.category && (
                           <div style={{ display: 'flex', gap: '8px', marginBottom: '4px' }}>
                             <span style={{ color: '#64748b', minWidth: '80px' }}>Category:</span>
                             <span style={{
-                              background: '#f0fdf4', color: '#166534',
+                              background: '#fef2f2', color: '#6B2A2D',
                               padding: '1px 8px', borderRadius: '8px', fontWeight: 500,
                               textTransform: 'capitalize'
                             }}>{notification.details.category}</span>
@@ -410,7 +505,7 @@ const Notifications = () => {
                         {notification.details.dueDate && (
                           <div style={{ display: 'flex', gap: '8px', marginBottom: '4px' }}>
                             <span style={{ color: '#64748b', minWidth: '80px' }}>Due Date:</span>
-                            <span style={{ color: '#ea580c', fontWeight: 600 }}>{notification.details.dueDate}</span>
+                            <span style={{ color: '#D96B18', fontWeight: 600 }}>{notification.details.dueDate}</span>
                           </div>
                         )}
                       </div>
@@ -420,7 +515,7 @@ const Notifications = () => {
                     {notification.actionLink && (
                       <div style={{
                         marginTop: '8px', display: 'flex', alignItems: 'center', gap: '4px',
-                        fontSize: '12px', color: '#166534', fontWeight: 500
+                        fontSize: '12px', color: '#6B2A2D', fontWeight: 500
                       }}>
                         Click to view <FaChevronRight style={{ fontSize: '10px' }} />
                       </div>

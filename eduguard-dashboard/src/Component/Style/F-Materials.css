@@ -44,7 +44,7 @@ html, body {
 .acad-res-sticky-header h2 {
   font-size: 26px;
   font-weight: 700;
-  background: linear-gradient(135deg, #166534, #14532d);
+  background: linear-gradient(135deg, #6B2A2D, #4A1D1F);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -96,13 +96,13 @@ html, body {
 }
 
 .acad-segment-btn:hover:not(.is-active) {
-  color: #334155;
+  color: #1C1917;
   background: #e2e8f0;
 }
 
 .acad-segment-btn.is-active {
   background: white;
-  color: #166534;
+  color: #6B2A2D;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
@@ -110,7 +110,7 @@ html, body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #166534;
+  background: #6B2A2D;
   display: none;
 }
 
@@ -148,8 +148,8 @@ html, body {
 }
 
 .acad-sub-tab.is-active {
-  color: #166534;
-  border-bottom-color: #166534;
+  color: #6B2A2D;
+  border-bottom-color: #6B2A2D;
 }
 
 /* ── SPACER for views without sub-tabs ── */
@@ -215,8 +215,8 @@ html, body {
 }
 
 .acad-res-search-box input:focus {
-  border-color: #166534;
-  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.08);
+  border-color: #6B2A2D;
+  box-shadow: 0 0 0 3px rgba(107, 42, 45, 0.08);
   background: white;
 }
 
@@ -237,7 +237,7 @@ html, body {
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   font-size: 14px;
-  color: #334155;
+  color: #1C1917;
   cursor: pointer;
   width: 100%;
   box-sizing: border-box;
@@ -246,7 +246,7 @@ html, body {
 }
 
 .acad-res-dropdown-trigger:hover {
-  border-color: #166534;
+  border-color: #6B2A2D;
   background: #f8fafc;
 }
 
@@ -271,13 +271,13 @@ html, body {
   padding: 10px 16px;
   cursor: pointer;
   font-size: 14px;
-  color: #334155;
+  color: #1C1917;
   transition: all 0.2s ease;
 }
 
 .acad-res-dropdown-list li:hover {
-  background: #f0fdf4;
-  color: #166534;
+  background: #fef2f2;
+  color: #6B2A2D;
 }
 
 /* ── DATA TABLE ── */
@@ -311,7 +311,7 @@ html, body {
 .acad-res-data-table td {
   padding: 14px 16px;
   font-size: 14px;
-  color: #334155;
+  color: #1C1917;
   border-bottom: 1px solid #f1f5f9;
   vertical-align: middle;
   white-space: nowrap;
@@ -330,14 +330,65 @@ html, body {
 }
 
 .acad-res-subject-tag {
-  background: rgba(22, 101, 52, 0.08);
-  color: #166534;
+  background: rgba(107, 42, 45, 0.08);
+  color: #6B2A2D;
   padding: 5px 12px;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
   display: inline-block;
   text-transform: capitalize;
+}
+
+.acad-res-year-tag {
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.acad-res-semester-tag {
+  background: rgba(147, 51, 234, 0.08);
+  color: #7c3aed;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* ── FILTER SELECT DROPDOWNS ── */
+.acad-filter-select {
+  padding: 11px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  cursor: pointer;
+  background: #fafbfc;
+  color: #1C1917;
+  transition: all 0.2s ease;
+  min-width: 150px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.acad-filter-select:focus {
+  border-color: #6B2A2D;
+  box-shadow: 0 0 0 3px rgba(107, 42, 45, 0.08);
+  background-color: white;
+}
+
+.acad-filter-select:hover {
+  border-color: #cbd5e1;
 }
 
 .acad-res-file-cell {
@@ -352,7 +403,7 @@ html, body {
 }
 
 .acad-res-btn-download {
-  background: linear-gradient(135deg, #166534, #14532d);
+  background: linear-gradient(135deg, #6B2A2D, #4A1D1F);
   color: white;
   border: none;
   padding: 8px 16px;
@@ -368,7 +419,7 @@ html, body {
 
 .acad-res-btn-download:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.25);
+  box-shadow: 0 4px 12px rgba(107, 42, 45, 0.25);
 }
 
 .acad-res-status-msg {
@@ -402,7 +453,7 @@ html, body {
 
 .acad-res-page-btn:hover:not(:disabled) {
   background: #e2e8f0;
-  color: #0f172a;
+  color: #1C1917;
   border-color: #cbd5e1;
 }
 
@@ -433,7 +484,7 @@ html, body {
   margin: 0;
   font-size: 22px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
 }
 
 .acad-upload-stat-card p {
@@ -454,8 +505,8 @@ html, body {
 }
 
 .acad-status-approved {
-  background: #dcfce7;
-  color: #166534;
+  background: #ffe4e6;
+  color: #6B2A2D;
 }
 
 .acad-status-pending {
@@ -509,7 +560,7 @@ html, body {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
 }
 
 .acad-view-modal-close {
@@ -567,7 +618,7 @@ html, body {
 
 .acad-detail-value {
   font-size: 14px;
-  color: #1e293b;
+  color: #1C1917;
   font-weight: 600;
   text-transform: capitalize;
 }

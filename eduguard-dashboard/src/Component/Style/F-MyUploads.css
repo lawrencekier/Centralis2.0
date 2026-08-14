@@ -29,10 +29,7 @@
 .myuploads-header h2 {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #166534, #14532d);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: #6B2A2D;
   margin: 0;
 }
 
@@ -79,7 +76,7 @@
 .stat-icon-wrapper {
   width: 56px;
   height: 56px;
-  background: #f0fdf4;
+  background: #fef2f2;
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -87,7 +84,7 @@
 }
 
 .stat-icon-wrapper.approved-bg {
-  background: #f0fdf4;
+  background: #fef2f2;
 }
 
 .stat-icon-wrapper.pending-bg {
@@ -100,15 +97,15 @@
 
 .stat-icon {
   font-size: 28px;
-  color: #166534;
+  color: #6B2A2D;
 }
 
 .stat-icon.approved {
-  color: #166534;
+  color: #6B2A2D;
 }
 
 .stat-icon.pending {
-  color: #ea580c;
+  color: #D96B18;
 }
 
 .stat-icon.revision {
@@ -122,7 +119,7 @@
 .stat-content h4 {
   font-size: 28px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0 0 4px 0;
 }
 
@@ -160,8 +157,8 @@
 }
 
 .search-input:focus {
-  border-color: #166534;
-  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.1);
+  border-color: #6B2A2D;
+  box-shadow: 0 0 0 3px rgba(107, 42, 45, 0.1);
 }
 
 .filter-wrapper {
@@ -185,8 +182,8 @@
 }
 
 .filter-btn:hover {
-  border-color: #166534;
-  color: #166534;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
   background: #f8fafc;
 }
 
@@ -227,13 +224,13 @@
   cursor: pointer;
   transition: all 0.2s ease;
   font-size: 14px;
-  color: #334155;
+  color: #1C1917;
   font-family: 'Inter', sans-serif;
 }
 
 .filter-option:hover {
   background: #f8fafc;
-  color: #166534;
+  color: #6B2A2D;
 }
 
 .new-upload-btn {
@@ -241,7 +238,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  background: linear-gradient(135deg, #166534, #14532d);
+  background-color: #6B2A2D;
   color: white;
   border: none;
   border-radius: 14px;
@@ -254,7 +251,7 @@
 
 .new-upload-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 42, 45, 0.3);
 }
 
 /* Uploads Card */
@@ -317,13 +314,13 @@
 }
 
 .document-icon.file-icon-primary {
-  background: #dcfce7;
-  color: #166534;
+  background: #ffe4e6;
+  color: #6B2A2D;
 }
 
 .document-icon.file-icon-orange {
   background: #fed7aa;
-  color: #ea580c;
+  color: #D96B18;
 }
 
 .document-icon.file-icon-blue {
@@ -338,7 +335,7 @@
 
 .document-name {
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
   font-size: 14px;
 }
 
@@ -351,7 +348,7 @@
 /* Subject Cell */
 .subject-name {
   font-weight: 500;
-  color: #334155;
+  color: #1C1917;
   font-size: 14px;
 }
 
@@ -364,7 +361,7 @@
 /* Version Badge */
 .version-badge {
   background: #f1f5f9;
-  color: #166534;
+  color: #6B2A2D;
   padding: 4px 10px;
   border-radius: 10px;
   font-size: 12px;
@@ -384,13 +381,13 @@
 }
 
 .status-badge.approved {
-  background: #f0fdf4;
-  color: #166534;
+  background: #fef2f2;
+  color: #6B2A2D;
 }
 
 .status-badge.pending {
   background: #fff7ed;
-  color: #ea580c;
+  color: #D96B18;
 }
 
 .status-badge.revision {
@@ -420,8 +417,8 @@
 }
 
 .action-btn:hover {
-  color: #166534;
-  background: #f0fdf4;
+  color: #6B2A2D;
+  background: #fef2f2;
 }
 
 .action-btn.withdraw:hover {
@@ -430,12 +427,12 @@
 }
 
 .action-btn.resubmit {
-  color: #166534;
+  color: #6B2A2D;
   font-weight: 500;
 }
 
 .action-btn.resubmit:hover {
-  background: #f0fdf4;
+  background: #fef2f2;
   gap: 8px;
 }
 
@@ -476,7 +473,7 @@
   margin: 0 0 4px 0;
   font-size: 15px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
 }
 
 .document-type-badge {
@@ -511,12 +508,12 @@
 
 .info-value {
   font-size: 13px;
-  color: #334155;
+  color: #1C1917;
 }
 
 .version-badge-mobile {
   background: #f1f5f9;
-  color: #166534;
+  color: #6B2A2D;
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 12px;
@@ -549,9 +546,9 @@
 }
 
 .action-btn-mobile:hover {
-  background: #f0fdf4;
-  border-color: #166534;
-  color: #166534;
+  background: #fef2f2;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
 }
 
 .action-btn-mobile.withdraw:hover {
@@ -561,9 +558,9 @@
 }
 
 .action-btn-mobile.resubmit {
-  background: #f0fdf4;
-  border-color: #166534;
-  color: #166534;
+  background: #fef2f2;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
 }
 
 /* Empty State */
@@ -581,7 +578,7 @@
 
 .empty-state h3 {
   font-size: 18px;
-  color: #334155;
+  color: #1C1917;
   margin-bottom: 8px;
 }
 

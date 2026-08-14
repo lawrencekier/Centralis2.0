@@ -29,10 +29,7 @@
 .templates-header h2 {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #166534, #14532d);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: #6B2A2D;
   margin: 0;
 }
 
@@ -82,8 +79,8 @@
 }
 
 .search-input:focus {
-  border-color: #166534;
-  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.1);
+  border-color: #6B2A2D;
+  box-shadow: 0 0 0 3px rgba(107, 42, 45, 0.1);
 }
 
 .clear-search {
@@ -131,14 +128,14 @@
 }
 
 .category-btn:hover {
-  border-color: #166534;
-  color: #166534;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
   background: #f8fafc;
 }
 
 .category-btn.active {
-  background: linear-gradient(135deg, #166534, #14532d);
-  border-color: #166534;
+  background-color: #6B2A2D;
+  border-color: #6B2A2D;
   color: white;
 }
 
@@ -211,8 +208,8 @@
 }
 
 .favorite-btn:hover {
-  border-color: #f59e0b;
-  color: #f59e0b;
+  border-color: #D96B18;
+  color: #D96B18;
   transform: scale(1.05);
 }
 
@@ -238,7 +235,7 @@
 }
 
 .gradient-primary {
-  background: linear-gradient(135deg, #166534, #14532d);
+  background-color: #6B2A2D;
 }
 
 .gradient-secondary {
@@ -246,7 +243,7 @@
 }
 
 .gradient-orange {
-  background: linear-gradient(135deg, #ea580c, #c2410c);
+  background: linear-gradient(135deg, #D96B18, #c2410c);
 }
 
 .gradient-blue {
@@ -254,7 +251,7 @@
 }
 
 .gradient-green {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #187333, #059669);
 }
 
 .gradient-purple {
@@ -264,7 +261,7 @@
 .template-title {
   font-size: 18px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0 0 8px 0;
 }
 
@@ -317,7 +314,7 @@
 .stat-value {
   font-size: 14px;
   font-weight: 600;
-  color: #334155;
+  color: #1C1917;
 }
 
 .template-actions {
@@ -347,20 +344,20 @@
 }
 
 .preview-btn:hover {
-  border-color: #166534;
-  color: #166534;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
   background: #f8fafc;
 }
 
 .download-template-btn {
-  background: linear-gradient(135deg, #166534, #14532d);
+  background-color: #6B2A2D;
   border: none;
   color: white;
 }
 
 .download-template-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 42, 45, 0.3);
 }
 
 /* Featured Section */
@@ -379,7 +376,7 @@
 .featured-header h3 {
   font-size: 22px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
   margin-bottom: 8px;
 }
 
@@ -404,7 +401,7 @@
 
 .featured-card:hover {
   transform: translateX(8px);
-  border-color: #166534;
+  border-color: #6B2A2D;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
@@ -433,7 +430,7 @@
 .featured-info h4 {
   font-size: 16px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0 0 4px 0;
 }
 
@@ -457,7 +454,7 @@
 }
 
 .featured-download-btn {
-  background: linear-gradient(135deg, #166534, #14532d);
+  background-color: #6B2A2D;
   border: none;
   width: 44px;
   height: 44px;
@@ -473,7 +470,7 @@
 
 .featured-download-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 42, 45, 0.3);
 }
 
 /* Empty State */
@@ -491,7 +488,7 @@
 
 .empty-state h3 {
   font-size: 18px;
-  color: #334155;
+  color: #1C1917;
   margin-bottom: 8px;
 }
 

@@ -51,7 +51,7 @@
     position: absolute;
     bottom: 8px;
     right: 8px;
-    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+    background-color: #6B2A2D;
     border: none;
     width: 44px;
     height: 44px;
@@ -66,7 +66,7 @@
 }
 
 .profile-camera-btn:hover {
-    background: linear-gradient(135deg, #1B5E20 0%, #0d3b0f 100%);
+    background-color: #6B2A2D;
 }
 
 /* Profile Text */
@@ -80,7 +80,7 @@
 
 .profile-user-role {
     font-size: 0.95rem;
-    color: #2E7D32;
+    color: #187333;
     font-weight: 600;
     margin: 0 0 1.5rem 0;
     display: inline-block;
@@ -112,7 +112,7 @@
 
 .profile-info-item i {
     width: 28px;
-    color: #2E7D32;
+    color: #187333;
     font-size: 1rem;
     margin-right: 0.75rem;
     flex-shrink: 0;
@@ -185,7 +185,7 @@
 
 .profile-form-input:focus {
     outline: none;
-    border-color: #2E7D32;
+    border-color: #187333;
     box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
 }
 
@@ -228,12 +228,12 @@
 }
 
 .profile-save-btn {
-    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+    background-color: #6B2A2D;
     color: white;
 }
 
 .profile-save-btn:hover {
-    background: linear-gradient(135deg, #1B5E20 0%, #0d3b0f 100%);
+    background-color: #6B2A2D;
     transform: translateY(-2px);
 }
 

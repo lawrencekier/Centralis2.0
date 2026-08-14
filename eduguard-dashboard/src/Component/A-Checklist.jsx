@@ -2,9 +2,10 @@ import React, { useState, useEffect, useMemo } from "react";
 import { 
   FaSearch, FaDownload, FaPrint, FaCheckCircle, 
   FaTimesCircle, FaClock, FaExclamationTriangle, FaLock, FaEye,
-  FaChevronLeft, FaChevronRight 
+  FaChevronLeft, FaChevronRight, FaGraduationCap 
 } from "react-icons/fa";
 import { useAuth } from "../Context/AuthContext";
+import { useAlert } from './AlertModal';
 import "./Style/A-Checklist.css";
 
 // Helper: Cloudinary serves PDFs uploaded via /auto/ as 'raw' (Content-Disposition: attachment = auto-download).
@@ -16,6 +17,7 @@ const getInlinePdfUrl = (url) => {
 
 const AChecklist = () => {
   const { user } = useAuth();
+  const showAlert = useAlert();
 
   // --- STATE SYSTEM CONTROLS ---
   const [activeCategory, setActiveCategory] = useState("teacher_documents"); 
@@ -30,6 +32,11 @@ const AChecklist = () => {
   const [employmentFilter, setEmploymentFilter] = useState("All");
   const [schoolYear, setSchoolYear] = useState("2025-2026");
   const [semester, setSemester] = useState("1st Semester");
+
+  // Academic Period State
+  const [academicPeriods, setAcademicPeriods] = useState([]);
+  const [selectedPeriodId, setSelectedPeriodId] = useState("");
+  const [activePeriodStatus, setActivePeriodStatus] = useState(null);
 
   // Review Drawer state configuration
   const [selectedCell, setSelectedCell] = useState(null);
@@ -51,9 +58,10 @@ const AChecklist = () => {
   const fetchChecklistData = async () => {
     try {
       setLoading(true);
-      const res = await fetch(
-        `http://localhost:5000/api/compliance-checklist?semester=${semester}&school_year=${schoolYear}`
-      );
+      let url = `http://localhost:5000/api/compliance-checklist?semester=${semester}&school_year=${schoolYear}`;
+      if (selectedPeriodId) url += `&academic_period_id=${selectedPeriodId}`;
+      
+      const res = await fetch(url);
       const data = await res.json();
       
       if (!res.ok) throw new Error(data.error || "Failed to load database elements");
@@ -61,6 +69,20 @@ const AChecklist = () => {
       setTeachers(data.teachers || []);
       setRequirements(data.requirements || []);
       setSubmissions(data.submissions || []);
+      if (data.academic_periods) {
+        setAcademicPeriods(data.academic_periods);
+        // Auto-select the active period on first load
+        if (!selectedPeriodId && data.academic_periods.length > 0) {
+          const active = data.academic_periods.find(p => p.is_active);
+          if (active) {
+            setSelectedPeriodId(active.id);
+            setActivePeriodStatus(active);
+          }
+        } else {
+          const selected = data.academic_periods.find(p => p.id === selectedPeriodId);
+          setActivePeriodStatus(selected || null);
+        }
+      }
     } catch (err) {
       console.error("Aggregation fetching error:", err.message);
     } finally {
@@ -70,7 +92,7 @@ const AChecklist = () => {
 
   useEffect(() => {
     fetchChecklistData();
-  }, [semester, schoolYear]);
+  }, [semester, schoolYear, selectedPeriodId]);
 
   const openAssignModal = (req, e) => {
     e.stopPropagation();
@@ -99,9 +121,15 @@ const AChecklist = () => {
     }
   };
 
-  // --- COMPUTE ACTIVE REQUIREMENTS FILTER ---
+  // --- COMPUTE ACTIVE REQUIREMENTS FILTER (with priority sorting) ---
   const currentColumns = useMemo(() => {
-    return requirements.filter(req => req.category === activeCategory);
+    const filtered = requirements.filter(req => req.category === activeCategory);
+    // Priority sort: Active period requirements first, then Completed, then unlinked
+    return filtered.sort((a, b) => {
+      const aActive = a.academic_periods?.is_active ? 1 : 0;
+      const bActive = b.academic_periods?.is_active ? 1 : 0;
+      return bActive - aActive; // Active first
+    });
   }, [requirements, activeCategory]);
 
   // --- COMPUTE MATRIX INTERSECTION MAP ---
@@ -143,6 +171,11 @@ const AChecklist = () => {
   // --- FILTER ROWS ENGINE ---
   const filteredTeachers = useMemo(() => {
     return teachers.filter(t => {
+      // Exclude teachers who haven't completed their account setup
+      if (!t.first_name || !t.last_name || t.first_name.trim() === "" || t.last_name.trim() === "") {
+        return false;
+      }
+
       const matchesSearch = `${t.first_name || ''} ${t.last_name || ''}`.toLowerCase().includes(searchTerm.toLowerCase());
       
       const empStatus = t.employment_status ? t.employment_status.toLowerCase().replace("-", "_") : "";
@@ -198,11 +231,11 @@ const AChecklist = () => {
       });
 
       if (!res.ok) throw new Error("Could not update context state.");
-      alert(`Submission acknowledged successfully.`);
+      showAlert("Submission acknowledged successfully.", "success");
       setSelectedCell(null);
       fetchChecklistData(); 
     } catch (err) {
-      alert(err.message);
+      showAlert(err.message, "error");
     } finally {
       setActionLoading(false);
     }
@@ -238,9 +271,7 @@ const AChecklist = () => {
         <div className="header-left">
           <h2 style={{
             fontSize: '28px', fontWeight: 700,
-            background: 'linear-gradient(135deg, #166534, #14532d)',
-            WebkitBackgroundClip: 'text', backgroundClip: 'text',
-            color: 'transparent', margin: 0
+            color: '#6B2A2D', margin: 0
           }}>Compliance Checklist</h2>
           <p style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>Real-time auditing of faculty submission tasks.</p>
         </div>
@@ -266,6 +297,30 @@ const AChecklist = () => {
           <input type="text" placeholder="Search teacher profile..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
         </div>
         <div className="filter-group">
+          {/* Academic Period Dropdown */}
+          <select 
+            value={selectedPeriodId} 
+            onChange={(e) => { setSelectedPeriodId(e.target.value); setChecklistPage(1); }}
+          >
+            <option value="">All Periods</option>
+            {academicPeriods.map(p => (
+              <option key={p.id} value={p.id}>
+                {p.academic_year} — {p.semester} {p.is_active ? '(Active)' : ''}
+              </option>
+            ))}
+          </select>
+          {/* Period Status Indicator */}
+          {activePeriodStatus && (
+            <div className={`checklist-period-status ${activePeriodStatus.is_active ? 'period-active' : 'period-completed'}`}>
+              <FaGraduationCap style={{ fontSize: '12px' }} />
+              <span>{activePeriodStatus.status}</span>
+            </div>
+          )}
+          <select value={semester} onChange={(e) => setSemester(e.target.value)}>
+            <option value="1st Semester">1st Semester</option>
+            <option value="2nd Semester">2nd Semester</option>
+            <option value="Summer">Summer</option>
+          </select>
           <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
             <option value="All">All Audit Statuses</option>
             <option value="Missing">Has Missing Files</option>
@@ -289,14 +344,10 @@ const AChecklist = () => {
         <table className="checklist-table">
           <thead>
             <tr>
-              <th style={{ width: '250px' }}>Faculty Member</th>
-              <th style={{ width: '120px', textAlign: 'center' }}>Progress</th>
+              <th>Faculty Member</th>
+              <th>Progress</th>
               {currentColumns.map(col => (
-                <th key={col.requirement_id}>
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px' }}>
-                    <span>{col.requirement_name}</span>
-                  </div>
-                </th>
+                <th key={col.requirement_id}>{col.requirement_name}</th>
               ))}
             </tr>
           </thead>

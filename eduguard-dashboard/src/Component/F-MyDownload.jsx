@@ -359,7 +359,7 @@ const MyDownloads = () => {
                 <div className="receipt-row">
                   <span className="receipt-label">File URL:</span>
                   <span className="receipt-value" style={{ wordBreak: 'break-all', fontSize: '12px' }}>
-                    <a href={selectedDownload.file_url} target="_blank" rel="noreferrer" style={{ color: '#166534' }}>
+                    <a href={selectedDownload.file_url} target="_blank" rel="noreferrer" style={{ color: '#6B2A2D' }}>
                       {selectedDownload.file_url?.substring(0, 60)}...
                     </a>
                   </span>
@@ -386,7 +386,7 @@ const MyDownloads = () => {
               <button className="modal-close" onClick={() => setViewItem(null)}>×</button>
             </div>
             <div className="modal-body" style={{ padding: '20px' }}>
-              <p style={{ marginBottom: '8px', fontWeight: 600, color: '#1e293b', fontSize: '16px' }}>{viewItem.file_name}</p>
+              <p style={{ marginBottom: '8px', fontWeight: 600, color: '#1C1917', fontSize: '16px' }}>{viewItem.file_name}</p>
               <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '16px' }}>
                 {viewItem.subject || 'N/A'} • {getFileTypeLabel(viewItem.file_type)} • {formatFileSize(viewItem.file_size)}
               </p>
@@ -407,11 +407,11 @@ const MyDownloads = () => {
 
               <div style={{ display: 'flex', gap: '12px' }}>
                 <a href={viewItem.file_url} target="_blank" rel="noreferrer"
-                  style={{ flex: 1, padding: '12px', background: '#166534', color: 'white', textDecoration: 'none', borderRadius: '12px', textAlign: 'center', fontWeight: 600, fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                  style={{ flex: 1, padding: '12px', background: '#6B2A2D', color: 'white', textDecoration: 'none', borderRadius: '12px', textAlign: 'center', fontWeight: 600, fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                   <FaEye /> Open Full Screen
                 </a>
                 <button onClick={() => { handleDownloadAgain(viewItem); setViewItem(null); }}
-                  style={{ flex: 1, padding: '12px', background: '#e2e8f0', color: '#334155', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 600, fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                  style={{ flex: 1, padding: '12px', background: '#e2e8f0', color: '#1C1917', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: 600, fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                   <FaDownload /> Download
                 </button>
               </div>

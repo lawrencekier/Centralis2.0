@@ -15,8 +15,10 @@ import {
   FaStar,
   FaRegStar
 } from "react-icons/fa";
+import { useAlert } from './AlertModal';
 
 const Templates = () => {
+  const showAlert = useAlert();
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [showFilterMenu, setShowFilterMenu] = useState(false);
@@ -170,11 +172,11 @@ const Templates = () => {
   };
 
   const handleDownload = (template) => {
-    alert(`Downloading template: ${template.title}\n\nFile Type: ${template.fileType.toUpperCase()}\nFile Size: ${template.fileSize}\n\nThis would download the template in a real application.`);
+    showAlert(`Downloading template: ${template.title}\n\nFile Type: ${template.fileType.toUpperCase()}\nFile Size: ${template.fileSize}\n\nThis would download the template in a real application.`, "info");
   };
 
   const handlePreview = (template) => {
-    alert(`Previewing: ${template.title}\n\nThis would show a preview of the template in a real application.`);
+    showAlert(`Previewing: ${template.title}\n\nThis would show a preview of the template in a real application.`, "info");
   };
 
   const filteredTemplates = templates.filter(template => {

@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import "./Style/A-Materials.css";
 import { FaSearch, FaFilePdf, FaDownload, FaUpload, FaFilter, FaPlus, FaTimes } from 'react-icons/fa';
 import { useAuth } from "../Context/AuthContext";
+import { useAlert } from './AlertModal';
 
 const Materials = () => {
   const { user } = useAuth();
+  const showAlert = useAlert();
   
   // Data State
   const [materials, setMaterials] = useState([]);
@@ -67,7 +69,7 @@ const Materials = () => {
   // Handle Upload Submission
   const handleUploadSubmit = async (e) => {
     e.preventDefault();
-    if (!uploadForm.file) return alert("Please select a file first.");
+    if (!uploadForm.file) return showAlert("Please select a file first.", "warning");
 
     const formData = new FormData();
     formData.append("file", uploadForm.file);
@@ -88,12 +90,12 @@ const Materials = () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
 
-      alert(`${uploadForm.category === "materials" ? "Material" : "Assessment"} uploaded successfully!`);
+      showAlert(`${uploadForm.category === "materials" ? "Material" : "Assessment"} uploaded successfully!`, "success");
       setIsModalOpen(false);
       setUploadForm({ ...uploadForm, file: null, subject: "" });
       fetchMaterials(); // Refresh list
     } catch (err) {
-      alert(`Upload failed: ${err.message}`);
+      showAlert(`Upload failed: ${err.message}`, "error");
     } finally {
       setUploading(false);
     }
@@ -106,9 +108,7 @@ const Materials = () => {
         <div className="header-left">
           <h2 style={{
             fontSize: '28px', fontWeight: 700,
-            background: 'linear-gradient(135deg, #166534, #14532d)',
-            WebkitBackgroundClip: 'text', backgroundClip: 'text',
-            color: 'transparent', margin: 0
+            color: '#6B2A2D', margin: 0
           }}>Academic Resources</h2>
           <p style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>Manage and monitor uploaded faculty {activeTab === "materials" ? "materials" : "assessments"}</p>
         </div>
@@ -117,7 +117,7 @@ const Materials = () => {
             // 🔥 Automatically sets the dropdown to match your current tab!
             setUploadForm({ ...uploadForm, category: activeTab }); 
             setIsModalOpen(true);
-          }} style={{ padding: '8px 16px', borderRadius: '8px', background: '#166534', color: 'white', display: 'flex', alignItems: 'center', gap: '6px', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
+          }} style={{ padding: '8px 16px', borderRadius: '8px', background: '#6B2A2D', color: 'white', display: 'flex', alignItems: 'center', gap: '6px', border: 'none', cursor: 'pointer', fontWeight: 600 }}>
             <FaPlus /> Upload File
           </button>
         </div>

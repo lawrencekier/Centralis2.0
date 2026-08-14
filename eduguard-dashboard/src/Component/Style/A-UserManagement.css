@@ -21,7 +21,7 @@
 .global-header h2 {
     font-size: 24px;
     font-weight: 700;
-    color: #1e293b;
+    color: #1C1917;
     margin: 0;
 }
 
@@ -131,7 +131,7 @@
 
 /* BUTTON */
 .add-user-btn {
-    background-color: #14532d;
+    background-color: #4A1D1F;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -145,7 +145,7 @@
 }
 
 .add-user-btn:hover {
-    background-color: #166534;
+    background-color: #6B2A2D;
 }
 
 /* TABLE */
@@ -187,7 +187,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: #14532d;
+    background-color: #4A1D1F;
     color: white;
     display: flex;
     align-items: center;
@@ -203,7 +203,7 @@
 
 .user-name {
     font-weight: 600;
-    color: #1e293b;
+    color: #1C1917;
     font-size: 14px;
 }
 
@@ -267,7 +267,7 @@
   border-radius: 50%;
 }
 
-input:checked + .slider { background-color: #14532d; }
+input:checked + .slider { background-color: #4A1D1F; }
 input:checked + .slider:before { transform: translateX(20px); }
 
 /* ACTIONS */
@@ -319,9 +319,9 @@ input:checked + .slider:before { transform: translateX(20px); }
 
 .page-btn:hover { background: #f8fafc; }
 .page-btn.active {
-    background: #14532d;
+    background: #4A1D1F;
     color: white;
-    border-color: #14532d;
+    border-color: #4A1D1F;
 }
 
 /* MODAL */
@@ -351,7 +351,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 
 .modal-box h3 {
     margin: 0;
-    color: #1e293b;
+    color: #1C1917;
     font-size: 18px;
 }
 
@@ -380,7 +380,7 @@ input:checked + .slider:before { transform: translateX(20px); }
 }
 
 .modal-actions button:first-child {
-    background: #14532d;
+    background: #4A1D1F;
     color: white;
 }
 

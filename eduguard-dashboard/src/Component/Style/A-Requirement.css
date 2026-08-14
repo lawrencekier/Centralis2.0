@@ -21,7 +21,7 @@
 .req-view-header h2 {
     font-size: 24px;
     font-weight: 700;
-    color: #1e293b;
+    color: #1C1917;
     margin: 0;
 }
 
@@ -109,7 +109,7 @@
 }
 
 .req-btn-primary {
-    background-color: #14532d;
+    background-color: #4A1D1F;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -167,7 +167,7 @@
 .req-pill-badge.cat-teacher_documents { background: #ecfdf5; color: #059669; }
 
 /* SEMESTER BADGES */
-.req-pill-badge.sem-based { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.req-pill-badge.sem-based { background: #fef2f2; color: #6B2A2D; border: 1px solid #fecdd3; }
 .req-pill-badge.sem-perm { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
 
 /* --- TOGGLE --- */
@@ -206,12 +206,12 @@
     margin-bottom: 20px;
 }
 
-.req-modal-title h3 { margin: 0; font-size: 20px; color: #1e293b; }
+.req-modal-title h3 { margin: 0; font-size: 20px; color: #1C1917; }
 .req-modal-title p { margin: 5px 0 0; font-size: 13px; color: #64748b; }
 .req-modal-close { color: #94a3b8; cursor: pointer; }
 
 .req-form-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
-.req-form-label { font-size: 14px; font-weight: 600; color: #1e293b; }
+.req-form-label { font-size: 14px; font-weight: 600; color: #1C1917; }
 .req-modal-input { padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; font-size: 14px; }
 
 /* Modal Checkbox Grid */
@@ -227,11 +227,11 @@
 }
 
 .req-check-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-.req-check-item input { accent-color: #14532d; width: 16px; height: 16px; }
+.req-check-item input { accent-color: #4A1D1F; width: 16px; height: 16px; }
 .req-check-item label { font-size: 13px; color: #475569; cursor: pointer; }
 
 .req-modal-footer { display: flex; gap: 10px; margin-top: 25px; }
-.req-btn-save { flex: 2; padding: 12px; border: none; border-radius: 8px; background: #14532d; color: white; font-weight: 600; cursor: pointer; }
+.req-btn-save { flex: 2; padding: 12px; border: none; border-radius: 8px; background: #4A1D1F; color: white; font-weight: 600; cursor: pointer; }
 .req-btn-cancel { flex: 1; padding: 12px; border: none; border-radius: 8px; background: #f1f5f9; color: #475569; font-weight: 600; cursor: pointer; }
 
 /* --- PAGINATION ROW --- */
@@ -278,9 +278,9 @@
 }
 
 .req-pager-btn.is-active {
-    background-color: #14532d; /* Matches your green theme */
+    background-color: #4A1D1F; /* Matches your green theme */
     color: white;
-    border-color: #14532d;
+    border-color: #4A1D1F;
     box-shadow: 0 4px 6px -1px rgba(20, 83, 45, 0.2);
 }
 /* --- A6 DEADLINE MANAGEMENT ADDITIONS --- */
@@ -302,7 +302,7 @@
 
 .req-btn-secondary:hover {
     background-color: #e2e8f0;
-    color: #1e293b;
+    color: #1C1917;
 }
 
 .req-grid-2col {
@@ -358,17 +358,17 @@
 }
 
 .req-tab-btn:hover {
-    color: #1e293b;
+    color: #1C1917;
 }
 
 .req-tab-btn.active {
-    color: #14532d;
-    border-bottom: 3px solid #14532d;
+    color: #4A1D1F;
+    border-bottom: 3px solid #4A1D1F;
 }
 
 /* --- NEW UI: DEADLINE BUTTON --- */
 .req-btn-deadline {
-    background-color: #f59e0b; /* Amber warning color */
+    background-color: #D96B18; /* Amber warning color */
     color: white;
     border: none;
     padding: 10px 20px;
@@ -380,7 +380,7 @@
     gap: 8px;
     white-space: nowrap;
     transition: 0.2s;
-    box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.2);
+    box-shadow: 0 4px 6px -1px rgba(217, 107, 24, 0.2);
 }
 
 .req-btn-deadline:hover {
@@ -392,7 +392,7 @@
     width: 16px;
     height: 16px;
     cursor: pointer;
-    accent-color: #14532d;
+    accent-color: #4A1D1F;
 }
 
 .req-row-selected {
@@ -427,4 +427,66 @@
     .req-view-header { flex-direction: column; align-items: flex-start; gap: 15px; }
     .req-header-tools { width: 100%; justify-content: space-between; }
     .req-checkbox-grid { grid-template-columns: 1fr; }
+}
+
+/* --- ACADEMIC PERIOD BADGE --- */
+.req-period-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #fef2f2, #fff1f2);
+    border: 1px solid #fecdd3;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6B2A2D;
+    white-space: nowrap;
+    animation: reqBadgePulse 2s ease-in-out infinite;
+}
+
+@keyframes reqBadgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(107, 42, 45, 0.1); }
+    50% { box-shadow: 0 0 0 4px rgba(107, 42, 45, 0.06); }
+}
+
+.req-period-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    animation: reqDotBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes reqDotBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* --- CURRENT PERIOD INFO (inside modal) --- */
+.req-current-period-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #f8fafc;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 18px;
+}
+
+.req-period-info-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.req-period-info-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #6B2A2D;
+    display: flex;
+    align-items: center;
 }

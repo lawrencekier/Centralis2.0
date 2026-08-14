@@ -1,16 +1,105 @@
 import React, { useState, useEffect } from 'react';
-import { supabase } from '../lib/supabase'; // Ensure this path is correct
-import { useAuth } from '../Context/AuthContext'; // Bring in your auth context
+import { supabase } from '../lib/supabase';
+import { useAuth } from '../Context/AuthContext';
+import { useAlert } from './AlertModal';
 import { 
   FaCheckCircle, FaTimes, FaCloudUploadAlt, FaBell, FaUserCircle,
   FaRegFileAlt, FaRegFilePdf, FaRegFileWord, FaRegFilePowerpoint,
   FaClock, FaCalendarAlt, FaCalendarDay, FaClipboardList, FaEye,
-  FaChevronLeft, FaChevronRight, FaTimesCircle, FaExclamationTriangle
+  FaChevronLeft, FaChevronRight, FaTimesCircle, FaExclamationTriangle,
+  FaGraduationCap
 } from "react-icons/fa";
 import './Style/F-Requirement.css';
 
+// ═══════════════════════════════════════════════
+// BSIT CURRICULUM MAP (Year → Semester → Subjects)
+// ═══════════════════════════════════════════════
+const CURRICULUM_MAP = {
+  '1st Year': {
+    '1st Semester': [
+      { code: 'CC111', title: 'Introduction to Computing' },
+      { code: 'CC112', title: 'Computer Programming 1' },
+      { code: 'LITE', title: 'Living in IT Era' },
+      { code: 'GE101', title: 'Understanding the Self' },
+      { code: 'GE102', title: 'Readings in Philippine History' },
+      { code: 'FL 101', title: 'Kontekstwalisadong Komunikasyon sa Filipino' },
+      { code: 'NSTP 1', title: 'Reserved Officer Training Corps (ROTC)/Civic Welfare Training Service (CWTS)/Literacy Training Service (LTS)' },
+      { code: 'PathFit 1', title: 'Movement Competency Training or MCT' },
+    ],
+    '2nd Semester': [
+      { code: 'CC123', title: 'Computer Programming 2' },
+      { code: 'HCI121', title: 'Introduction to Human Computer Interaction' },
+      { code: 'GE103', title: 'Mathematics in the Modern World' },
+      { code: 'GE104', title: 'The Contemporary World' },
+      { code: 'FL 102', title: 'Filipino sa Iba\'t-Ibang Disiplina' },
+      { code: 'LucHist', title: 'Local History, Culture and Values' },
+      { code: 'Euthenics', title: 'Personality Development' },
+      { code: 'NSTP 2', title: 'Reserved Officer Training Corps (ROTC)/Civic Welfare Training Service (CWTS)/Literacy Training Service (LTS)' },
+      { code: 'PathFit 2', title: 'Exercise-Based Fitness Activities' },
+    ],
+  },
+  '2nd Year': {
+    '1st Semester': [
+      { code: 'CC214', title: 'Data Structures & Algorithm' },
+      { code: 'IM211', title: 'Database Management Systems' },
+      { code: 'ITElectv1', title: 'Object-Oriented Programming' },
+      { code: 'Net212', title: 'Networking 1' },
+      { code: 'GE105', title: 'Art Appreciation' },
+      { code: 'GE106', title: 'Science, Technology & Society' },
+      { code: 'MS121', title: 'Discrete Mathematics' },
+      { code: 'GenSoc', title: 'Gender and Society' },
+      { code: 'PathFit 3', title: 'Choice of Dance, Sports, Martial Arts, Group Exercise, Outdoor and Adventure Activities' },
+    ],
+    '2nd Semester': [
+      { code: 'CC225', title: 'Information Management' },
+      { code: 'CC226', title: 'Advanced Database Management System' },
+      { code: 'IPT222', title: 'Integrative Programming and Technologies' },
+      { code: 'ITElectv2', title: 'Platform Technologies' },
+      { code: 'Net217', title: 'Networking 2' },
+      { code: 'GE102', title: 'Purposive Communication' },
+      { code: 'QuaMeth222', title: 'Quantitative Methods' },
+      { code: 'PathFit 4', title: 'Choice of Dance, Sports, Martial Arts, Group Exercise, Outdoor and Adventure Activities' },
+      { code: 'IPS', title: 'Indigenous Peoples\' Studies' },
+    ],
+  },
+  '3rd Year': {
+    '1st Semester': [
+      { code: 'GE108', title: 'Ethics' },
+      { code: 'GE109', title: 'Life and Works of Rizal' },
+      { code: 'Technopre', title: 'Technopreneurship' },
+      { code: 'SIA311', title: 'Systems Integration and Architecture 1' },
+      { code: 'MOR311', title: 'Methods of Research for IT/IS' },
+      { code: 'IT Electv3', title: 'Project Management' },
+      { code: 'IT Prof EL1', title: 'IT Prof EL 1' },
+      { code: 'IT Prof EL2', title: 'IT Prof EL 2' },
+    ],
+    '2nd Semester': [
+      { code: 'IAS321', title: 'Information Assurance and Security 1' },
+      { code: 'SP321', title: 'Social and Professional Issues' },
+      { code: 'Capstone 1', title: 'Capstone Project 1' },
+      { code: 'CC326', title: 'Application Development and Emerging Technologies' },
+      { code: 'IT Electv4', title: 'System Administration and Maintenance' },
+      { code: 'IT ProfEl 3', title: 'IT Prof El 3' },
+      { code: 'IT ProfEl 4', title: 'IT Prof El 4' },
+    ],
+  },
+  '4th Year': {
+    '1st Semester': [
+      { code: 'SIA413', title: 'Systems Integration and Architecture 2' },
+      { code: 'IAS412', title: 'Information Assurance and Security 2' },
+      { code: 'Capstone 2', title: 'Capstone Project 2' },
+      { code: 'IT ProfEl5', title: 'IT Prof EL 5' },
+      { code: 'IT ProfEl6', title: 'IT Prof EL 6' },
+    ],
+    '2nd Semester': [
+      { code: 'ITPrac', title: 'Internship / OJT / Practicum (486 hours)' },
+    ],
+  },
+};
+
 const RequirementsPage = () => {
   const { user } = useAuth(); // Get the currently logged-in user
+  const showAlert = useAlert();
   const [activeTab, setActiveTab] = useState('Material');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
@@ -20,8 +109,15 @@ const RequirementsPage = () => {
   const [previewItem, setPreviewItem] = useState(null); // File preview modal
   const [pendingPage, setPendingPage] = useState(1);
   const [completedPage, setCompletedPage] = useState(1);
+
+  // Modal Year/Semester/Subject state (for Material & Assessment tabs only)
+  const [modalYear, setModalYear] = useState('');
+  const [modalSemester, setModalSemester] = useState('');
+  const [modalSubject, setModalSubject] = useState('');
   const reqPageLimit = 10;
 
+  // Active academic period
+  const [activePeriod, setActivePeriod] = useState(null);
   const tabs = ['Material', 'Assessment', 'Teacher document'];
 
   // Map database categories to UI tab names
@@ -46,11 +142,27 @@ const RequirementsPage = () => {
     setIsLoading(true);
 
     try {
-      // 1. Get all active requirements from the checklist
-      const { data: reqs, error: reqError } = await supabase
-        .from('requirements')
+      // 0. Fetch the active academic period
+      const { data: periodData } = await supabase
+        .from('academic_periods')
         .select('*')
+        .eq('is_active', true)
+        .single();
+      
+      if (periodData) setActivePeriod(periodData);
+
+      // 1. Get all active requirements from the checklist
+      let reqQuery = supabase
+        .from('requirements')
+        .select('*, academic_periods(id, academic_year, semester, is_active, status)')
         .eq('active', true);
+
+      // Filter to active period (with backwards compatibility for null)
+      if (periodData) {
+        reqQuery = reqQuery.or(`academic_period_id.eq.${periodData.id},academic_period_id.is.null`);
+      }
+
+      const { data: reqs, error: reqError } = await reqQuery;
       
       if (reqError) throw reqError;
 
@@ -71,15 +183,13 @@ const RequirementsPage = () => {
 
       reqs.forEach((req) => {
         const tabName = categoryMap[req.category];
-        if (!tabName) return; // Skip if category is unrecognized
+        if (!tabName) return;
 
         const isRoleAssigned = !req.assigned_roles || req.assigned_roles.length === 0 || req.assigned_roles.includes(user.role);
         const isUserAssigned = req.assigned_users && req.assigned_users.includes(user.id);
         
-        // If they are not assigned to this requirement, do not show it to them
         if (!isRoleAssigned && !isUserAssigned) return;
 
-        // Check if the user has a submission for this specific requirement
         const submission = subs.find(s => s.requirement_id === req.requirement_id);
 
         const isOverdue = !submission && req.due_date && new Date(req.due_date) < new Date();
@@ -87,12 +197,14 @@ const RequirementsPage = () => {
         const todayStr = new Date().toISOString().split('T')[0];
         const isDueToday = !submission && !isOverdue && req.due_date && new Date(req.due_date).toISOString().split('T')[0] === todayStr;
 
-        // Format the item for the UI
+        // Extract academic period info
+        const periodInfo = req.academic_periods || null;
+
         const itemFormat = {
           id: req.requirement_id,
           name: req.requirement_name,
-          category: req.category, // Keep the raw DB category for uploading later
-          type: submission ? submission.file_type : 'PDF', // Extracted from file
+          category: req.category,
+          type: submission ? submission.file_type : 'PDF',
           size: submission ? `${(submission.file_size / 1024 / 1024).toFixed(2)} MB` : '--',
           dueDate: req.due_date ? new Date(req.due_date).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'No Deadline',
           isOverdue: isOverdue,
@@ -102,7 +214,13 @@ const RequirementsPage = () => {
           description: `Requires Admin Acknowledgement: ${req.needs_approval ? 'Yes' : 'No'}`,
           submissionId: submission ? submission.id : null,
           fileUrl: submission ? submission.file_url : null,
-          fileName: submission ? submission.title : null
+          fileName: submission ? submission.title : null,
+          needsApproval: req.needs_approval,
+          approvalStatus: submission ? submission.approval_status : null,
+          // Academic period badge data
+          academicYear: periodInfo?.academic_year || null,
+          periodSemester: periodInfo?.semester || null,
+          periodStatus: periodInfo?.status || null
         };
 
         if (submission) {
@@ -130,7 +248,7 @@ const RequirementsPage = () => {
   // ==========================================
   const handleRealSubmit = async (e) => {
     e.preventDefault();
-    if (!selectedItem || !uploadFile) return alert("Please select a file to upload.");
+    if (!selectedItem || !uploadFile) return showAlert("Please select a file to upload.", "warning");
     
     setIsUploading(true);
 
@@ -143,7 +261,13 @@ const RequirementsPage = () => {
         form.append("userId", user.id);
         form.append("category", selectedItem.category);
         form.append("school_year", "2025-2026");
-        form.append("semester", "1st Semester");
+        // Use modal values for Material/Assessment, defaults for Teacher document
+        const isCurriculumTab = activeTab === 'Material' || activeTab === 'Assessment';
+        form.append("semester", isCurriculumTab && modalSemester ? modalSemester : "1st Semester");
+        if (isCurriculumTab) {
+          form.append("year_level", modalYear);
+          form.append("subject", modalSubject);
+        }
 
         const res = await fetch("http://localhost:5000/api/submissions/replace-file", {
           method: "PUT",
@@ -184,8 +308,13 @@ const RequirementsPage = () => {
       form.append("category", selectedItem.category);
       
       // Provide defaults needed by your backend routing
-      form.append("school_year", "2025-2026"); 
-      form.append("semester", "1st Semester");
+      form.append("school_year", "2025-2026");
+      const isCurriculumTab2 = activeTab === 'Material' || activeTab === 'Assessment';
+      form.append("semester", isCurriculumTab2 && modalSemester ? modalSemester : "1st Semester");
+      if (isCurriculumTab2) {
+        form.append("year_level", modalYear);
+        form.append("subject", modalSubject);
+      }
       form.append("document_type", selectedItem.name);
 
       const res = await fetch("http://localhost:5000/upload-material", {
@@ -223,7 +352,7 @@ const RequirementsPage = () => {
       handleCloseModal();
     } catch (err) {
       console.error("Upload error:", err.message);
-      alert("Failed to upload: " + err.message);
+      showAlert("Failed to upload: " + err.message, "error");
     } finally {
       setIsUploading(false);
     }
@@ -242,6 +371,9 @@ const RequirementsPage = () => {
     setIsModalOpen(false);
     setSelectedItem(null);
     setUploadFile(null);
+    setModalYear('');
+    setModalSemester('');
+    setModalSubject('');
   };
 
   const getFileIcon = (type) => {
@@ -307,7 +439,7 @@ const RequirementsPage = () => {
             </div>
           </div>
           <div className="freq-stat-card">
-            <div className="freq-stat-icon" style={{background: '#ffedd5', color: '#ea580c'}}><FaCalendarDay /></div>
+            <div className="freq-stat-icon" style={{background: '#ffedd5', color: '#D96B18'}}><FaCalendarDay /></div>
             <div className="freq-stat-info">
               <h3>{stats.dueToday}</h3>
               <p>Due Today</p>
@@ -362,14 +494,22 @@ const RequirementsPage = () => {
                       <div key={item.id} className="freq-row-item">
                         <div className="freq-item-icon">{getFileIcon(item.type)}</div>
                         <div className="freq-item-details">
-                          <div className="freq-item-name">{item.name}</div>
+                          <div className="freq-item-name">
+                            {item.name}
+                            {item.academicYear && (
+                              <span className="freq-period-badge">
+                                <FaGraduationCap style={{ fontSize: '10px' }} />
+                                {item.academicYear} • {item.periodSemester}
+                              </span>
+                            )}
+                          </div>
                           <div className="freq-item-meta">
                             {item.description && <span className="freq-meta-text">{item.description}</span>}
                             {item.dueDate && item.dueDate !== 'No Deadline' && (
-                              <span className="freq-meta-text" style={{ color: item.isOverdue ? '#dc2626' : (item.isDueToday ? '#ea580c' : '#ea580c'), fontWeight: '600' }}>
+                              <span className="freq-meta-text" style={{ color: item.isOverdue ? '#dc2626' : (item.isDueToday ? '#D96B18' : '#D96B18'), fontWeight: '600' }}>
                                 <FaClock style={{marginRight: '4px'}} /> Due: {item.dueDate}
                                 {item.isOverdue && <span style={{marginLeft: '8px', padding: '2px 6px', background: '#fee2e2', color: '#dc2626', borderRadius: '4px', fontSize: '10px'}}>OVERDUE</span>}
-                                {item.isDueToday && <span style={{marginLeft: '8px', padding: '2px 6px', background: '#ffedd5', color: '#ea580c', borderRadius: '4px', fontSize: '10px'}}>DUE TODAY</span>}
+                                {item.isDueToday && <span style={{marginLeft: '8px', padding: '2px 6px', background: '#ffedd5', color: '#D96B18', borderRadius: '4px', fontSize: '10px'}}>DUE TODAY</span>}
                               </span>
                             )}
                           </div>
@@ -420,6 +560,12 @@ const RequirementsPage = () => {
                           <div className="freq-item-name">
                             {item.name}
                             {item.version && <span className="freq-version-badge">{item.version}</span>}
+                            {item.academicYear && (
+                              <span className="freq-period-badge">
+                                <FaGraduationCap style={{ fontSize: '10px' }} />
+                                {item.academicYear} • {item.periodSemester}
+                              </span>
+                            )}
                           </div>
                           <div className="freq-item-meta">
                             {item.type && <span className="freq-meta-badge">{item.type.split('/')[1] || item.type}</span>}
@@ -437,25 +583,39 @@ const RequirementsPage = () => {
                           </div>
                         </div>
                         <div className="freq-item-action" style={{display: 'flex', gap: '8px', alignItems: 'center'}}>
-                          <span className="freq-status-complete">
-                            <FaCheckCircle /> Complete
-                          </span>
+                          {item.needsApproval ? (
+                            item.approvalStatus === 'approved' ? (
+                              <span className="freq-status-complete">
+                                <FaCheckCircle /> Acknowledged
+                              </span>
+                            ) : (
+                              <span className="freq-status-complete" style={{ background: '#fff3e0', color: '#D96B18' }}>
+                                <FaClock /> Under Review
+                              </span>
+                            )
+                          ) : (
+                            <span className="freq-status-complete">
+                              <FaCheckCircle /> Complete
+                            </span>
+                          )}
                           {item.fileUrl && (
                             <button 
                               className="freq-upload-btn" 
-                              style={{background: '#166534', fontSize: '12px', padding: '6px 10px'}}
+                              style={{background: '#6B2A2D', fontSize: '12px', padding: '6px 10px'}}
                               onClick={() => setPreviewItem(item)}
                             >
                               <FaEye /> View
                             </button>
                           )}
-                          <button 
-                            className="freq-upload-btn" 
-                            style={{background: '#f59e0b', fontSize: '12px', padding: '6px 10px'}}
-                            onClick={() => handleOpenModal({ ...item, isReplacement: true })}
-                          >
-                            <FaCloudUploadAlt /> Replace File
-                          </button>
+                          {item.approvalStatus !== 'approved' && (
+                            <button 
+                              className="freq-upload-btn" 
+                              style={{background: '#D96B18', fontSize: '12px', padding: '6px 10px'}}
+                              onClick={() => handleOpenModal({ ...item, isReplacement: true })}
+                            >
+                              <FaCloudUploadAlt /> Replace File
+                            </button>
+                          )}
                         </div>
                       </div>
                     ))}
@@ -507,10 +667,69 @@ const RequirementsPage = () => {
                 {selectedItem?.dueDate && selectedItem?.dueDate !== 'No Deadline' && (
                   <div className="freq-meta-col" style={{ textAlign: 'right' }}>
                     <span className="freq-meta-label">Deadline</span>
-                    <span className="freq-meta-value" style={{ color: '#ea580c' }}>{selectedItem.dueDate}</span>
+                    <span className="freq-meta-value" style={{ color: '#D96B18' }}>{selectedItem.dueDate}</span>
                   </div>
                 )}
               </div>
+
+              {/* Year / Semester / Subject selects — only for Material & Assessment */}
+              {(activeTab === 'Material' || activeTab === 'Assessment') && (
+                <div className="freq-modal-selects-grid">
+                  <div className="freq-modal-select-group">
+                    <label>Year Level</label>
+                    <select
+                      value={modalYear}
+                      onChange={(e) => {
+                        setModalYear(e.target.value);
+                        setModalSemester('');
+                        setModalSubject('');
+                      }}
+                      required
+                    >
+                      <option value="">Select Year Level</option>
+                      {Object.keys(CURRICULUM_MAP).map((yr) => (
+                        <option key={yr} value={yr}>{yr}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="freq-modal-select-group">
+                    <label>Semester</label>
+                    <select
+                      value={modalSemester}
+                      onChange={(e) => {
+                        setModalSemester(e.target.value);
+                        setModalSubject('');
+                      }}
+                      disabled={!modalYear}
+                      required
+                    >
+                      <option value="">Select Semester</option>
+                      {modalYear && Object.keys(CURRICULUM_MAP[modalYear] || {}).map((sem) => (
+                        <option key={sem} value={sem}>{sem}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="freq-modal-select-group freq-select-full">
+                    <label>Subject</label>
+                    <select
+                      value={modalSubject}
+                      onChange={(e) => setModalSubject(e.target.value)}
+                      disabled={!modalYear || !modalSemester}
+                      required
+                    >
+                      <option value="">Select Subject</option>
+                      {modalYear && modalSemester &&
+                        (CURRICULUM_MAP[modalYear]?.[modalSemester] || []).map((subj) => (
+                          <option key={subj.code} value={`${subj.code} - ${subj.title}`}>
+                            {subj.code} — {subj.title}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
+                </div>
+              )}
 
               {selectedItem?.isReplacement && (
                 <div className="freq-modal-warning">
@@ -532,7 +751,7 @@ const RequirementsPage = () => {
                   />
                   {uploadFile && (
                     <div className="freq-selected-file">
-                      <FaCheckCircle style={{ color: '#2E7D32', marginRight: '6px' }} />
+                      <FaCheckCircle style={{ color: '#187333', marginRight: '6px' }} />
                       <span>{uploadFile.name}</span>
                     </div>
                   )}
@@ -573,7 +792,7 @@ const RequirementsPage = () => {
                 {previewItem.submittedDate && (
                   <div className="freq-meta-col" style={{ textAlign: 'right' }}>
                     <span className="freq-meta-label">Submitted On</span>
-                    <span className="freq-meta-value" style={{ color: '#2E7D32' }}>{previewItem.submittedDate}</span>
+                    <span className="freq-meta-value" style={{ color: '#187333' }}>{previewItem.submittedDate}</span>
                   </div>
                 )}
               </div>

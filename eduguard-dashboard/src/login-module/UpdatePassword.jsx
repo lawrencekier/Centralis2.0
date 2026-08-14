@@ -176,7 +176,7 @@ const UpdatePassword = () => {
         }
 
         .toggle-eye:hover {
-          color: #14532d;
+          color: #4A1D1F;
         }
 
         /* Re-including core responsive styles for clarity */
@@ -186,7 +186,7 @@ const UpdatePassword = () => {
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .input-group { display: flex; flex-direction: column; gap: 6px; }
         input, select { padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 1rem; }
-        .submit-btn { padding: 14px; background-color: #14532d; color: white; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .submit-btn { padding: 14px; background-color: #4A1D1F; color: white; border-radius: 10px; font-weight: 700; cursor: pointer; }
         @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
       `}</style>
     </div>

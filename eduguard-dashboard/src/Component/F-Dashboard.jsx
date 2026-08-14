@@ -199,7 +199,7 @@ const Dashboard = () => {
 
             <div className="card">
               <div className="card-icon-wrapper">
-                <FaCalendarDay className="card-icon" style={{color: '#ea580c'}} />
+                <FaCalendarDay className="card-icon" style={{color: '#D96B18'}} />
               </div>
               <div className="card-content">
                 <h4>{stats.dueToday}</h4>

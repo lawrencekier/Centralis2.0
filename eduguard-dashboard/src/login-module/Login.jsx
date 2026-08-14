@@ -5,9 +5,12 @@ import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { loginUser } from './loginService';
 import { getUserRole } from './auth';
 import { useAuth } from '../Context/AuthContext';
+import { useAlert } from '../Component/AlertModal';
+import logoImage from '../assets/logo.jpg';
 
 const Login = () => {
   const { setUser } = useAuth();
+  const showAlert = useAlert();
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -35,18 +38,18 @@ const Login = () => {
       });
 
     } catch (err) {
-      alert(err.message);
+      showAlert(err.message, "error");
     }
   };
 
   return (
     <div className="login-page-container">
-      
+
       {/* Brand Section */}
       <div className="login-brand-side">
         <div className="brand-overlay"></div>
         <div className="brand-content">
-          <div className="brand-logo">C</div>
+          <img src={logoImage} alt="Centralis Logo" className="brand-logo" style={{ padding: 0, objectFit: 'cover' }} />
           <h1>CENTRALIS</h1>
           <p>The next generation of academic integrity and material management.</p>
         </div>
@@ -63,16 +66,16 @@ const Login = () => {
 
           {/* ✅ CONNECT FORM */}
           <form className="auth-form" onSubmit={handleSubmit}>
-            
+
             {/* EMAIL */}
             <div className="input-field">
               <label>Email Address</label>
               <div className="input-wrapper">
                 <FaEnvelope className="input-icon" />
-                <input 
-                  type="email" 
-                  placeholder="admin@eduguard.edu" 
-                  required 
+                <input
+                  type="email"
+                  placeholder="admin@eduguard.edu"
+                  required
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
@@ -83,14 +86,14 @@ const Login = () => {
               <label>Password</label>
               <div className="input-wrapper">
                 <FaLock className="input-icon" />
-                <input 
-                  type={showPassword ? "text" : "password"} 
-                  placeholder="••••••••" 
-                  required 
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="••••••••"
+                  required
                   onChange={(e) => setPassword(e.target.value)}
                 />
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   className="password-toggle"
                   onClick={() => setShowPassword(!showPassword)}
                 >

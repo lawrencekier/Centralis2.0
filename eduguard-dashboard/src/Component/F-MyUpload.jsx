@@ -20,8 +20,10 @@ import {
   FaBookOpen,
   FaDownload
 } from "react-icons/fa";
+import { useAlert } from './AlertModal';
 
 const MyUploads = () => {
+  const showAlert = useAlert();
   const [filterStatus, setFilterStatus] = useState("all");
   const [showFilterMenu, setShowFilterMenu] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -176,11 +178,11 @@ const MyUploads = () => {
   };
 
   const handleViewDetails = (upload) => {
-    alert(`Viewing details for: ${upload.document}\nSubject: ${upload.subject}\nStatus: ${upload.statusText}`);
+    showAlert(`Viewing details for: ${upload.document}\nSubject: ${upload.subject}\nStatus: ${upload.statusText}`, "info");
   };
 
   const handleEdit = (upload) => {
-    alert(`Editing: ${upload.document}`);
+    showAlert(`Editing: ${upload.document}`, "info");
   };
 
   const handleWithdraw = (id) => {
@@ -190,11 +192,11 @@ const MyUploads = () => {
   };
 
   const handleResubmit = (upload) => {
-    alert(`Resubmitting: ${upload.document}\nThis would open the upload form with pre-filled data.`);
+    showAlert(`Resubmitting: ${upload.document}\nThis would open the upload form with pre-filled data.`, "info");
   };
 
   const handleNewUpload = () => {
-    alert("Navigating to upload page...");
+    showAlert("Navigating to upload page...", "info");
   };
 
   const handleFilter = (status) => {

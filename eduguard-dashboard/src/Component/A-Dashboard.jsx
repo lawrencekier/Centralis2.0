@@ -94,9 +94,7 @@ const Dashboard = () => {
           <div className="header-left">
             <h2 style={{
               fontSize: '28px', fontWeight: 700,
-              background: 'linear-gradient(135deg, #166534, #14532d)',
-              WebkitBackgroundClip: 'text', backgroundClip: 'text',
-              color: 'transparent', margin: 0
+              color: '#6B2A2D', margin: 0
             }}>Dashboard</h2>
             <p style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>Admin Overview • Real-time system monitoring</p>
           </div>
@@ -120,7 +118,7 @@ const Dashboard = () => {
           
           {/* Welcome Banner */}
           <div style={{
-            background: 'linear-gradient(135deg, #166534 0%, #14532d 100%)',
+            background: '#6B2A2D',
             borderRadius: '24px', padding: '32px 40px', position: 'relative',
             overflow: 'hidden', boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
             transition: 'transform 0.2s ease'
@@ -134,7 +132,7 @@ const Dashboard = () => {
               </p>
               <div style={{ marginTop: '24px', display: 'flex', gap: '16px' }}>
                 <button onClick={() => navigate('/checklist')} style={{
-                  background: 'white', color: '#166534', padding: '10px 24px',
+                  background: 'white', color: '#6B2A2D', padding: '10px 24px',
                   borderRadius: '40px', border: 'none', fontWeight: 600,
                   cursor: 'pointer', fontSize: '14px', transition: 'all 0.2s ease'
                 }}>Review Submissions</button>
@@ -184,7 +182,7 @@ const Dashboard = () => {
 
             <div className="stat-card">
               <div className="stat-header">
-                <div className="stat-icon" style={{ background: '#f0fdf4', color: '#166534' }}><FaCheckCircle /></div>
+                <div className="stat-icon" style={{ background: '#fef2f2', color: '#6B2A2D' }}><FaCheckCircle /></div>
                 <span className="trend">Acknowledged</span>
               </div>
               <p>Acknowledged</p>
@@ -199,7 +197,7 @@ const Dashboard = () => {
               <div className="chart-header">
                 <h3>Recent System Activity</h3>
                 <button onClick={() => navigate('/audit-logs')} style={{
-                  background: 'none', border: 'none', color: '#166534',
+                  background: 'none', border: 'none', color: '#6B2A2D',
                   fontSize: '13px', fontWeight: 500, cursor: 'pointer',
                   display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 10px',
                   borderRadius: '8px'
@@ -221,13 +219,13 @@ const Dashboard = () => {
                     }}>
                       <div style={{
                         width: '40px', height: '40px', borderRadius: '12px',
-                        background: '#f0fdf4', display: 'flex', alignItems: 'center',
-                        justifyContent: 'center', color: '#166534', fontSize: '16px', flexShrink: 0
+                        background: '#fef2f2', display: 'flex', alignItems: 'center',
+                        justifyContent: 'center', color: '#6B2A2D', fontSize: '16px', flexShrink: 0
                       }}>
                         <FaFileAlt />
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <p style={{ margin: 0, fontWeight: 600, fontSize: '14px', color: '#1e293b' }}>
+                        <p style={{ margin: 0, fontWeight: 600, fontSize: '14px', color: '#1C1917' }}>
                           {log.user_display_name || 'System'}
                         </p>
                         <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

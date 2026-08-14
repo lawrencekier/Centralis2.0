@@ -29,10 +29,7 @@
 .mydownloads-header h2 {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #166534, #14532d);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: #6B2A2D;
   margin: 0;
 }
 
@@ -78,13 +75,13 @@
 .stat-icon-mini {
   width: 48px;
   height: 48px;
-  background: #f0fdf4;
+  background: #fef2f2;
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  color: #166534;
+  color: #6B2A2D;
 }
 
 .stat-info {
@@ -95,7 +92,7 @@
 .stat-value-mini {
   font-size: 28px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
 }
 
 .stat-label-mini {
@@ -141,8 +138,8 @@
 }
 
 .search-input:focus {
-  border-color: #166534;
-  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.1);
+  border-color: #6B2A2D;
+  box-shadow: 0 0 0 3px rgba(107, 42, 45, 0.1);
 }
 
 .filter-wrapper {
@@ -166,8 +163,8 @@
 }
 
 .filter-btn:hover {
-  border-color: #166534;
-  color: #166534;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
   background: #f8fafc;
 }
 
@@ -205,13 +202,13 @@
   cursor: pointer;
   transition: all 0.2s ease;
   font-size: 14px;
-  color: #334155;
+  color: #1C1917;
   font-family: 'Inter', sans-serif;
 }
 
 .filter-option:hover {
   background: #f8fafc;
-  color: #166534;
+  color: #6B2A2D;
 }
 
 /* Downloads Card */
@@ -234,7 +231,7 @@
 .downloads-header h3 {
   font-size: 18px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0;
 }
 
@@ -298,12 +295,12 @@
 
 .file-icon-orange {
   background: #fed7aa;
-  color: #ea580c;
+  color: #D96B18;
 }
 
 .file-icon-green {
-  background: #dcfce7;
-  color: #166534;
+  background: #ffe4e6;
+  color: #6B2A2D;
 }
 
 .file-details {
@@ -313,7 +310,7 @@
 .file-title {
   font-size: 16px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0 0 6px 0;
 }
 
@@ -329,7 +326,7 @@
 
 .file-meta .subject {
   font-weight: 500;
-  color: #334155;
+  color: #1C1917;
 }
 
 .file-meta .separator {
@@ -364,8 +361,8 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #166534;
-  background: #f0fdf4;
+  color: #6B2A2D;
+  background: #fef2f2;
   padding: 4px 10px;
   border-radius: 20px;
 }
@@ -400,20 +397,20 @@
 }
 
 .receipt-btn:hover {
-  border-color: #166534;
-  color: #166534;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
   background: #f8fafc;
 }
 
 .download-again-btn {
-  background: linear-gradient(135deg, #166534, #14532d);
+  background-color: #6B2A2D;
   border: none;
   color: white;
 }
 
 .download-again-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 42, 45, 0.3);
 }
 
 /* Modal */
@@ -473,7 +470,7 @@
 .modal-header h3 {
   font-size: 20px;
   font-weight: 700;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0;
 }
 
@@ -517,7 +514,7 @@
 .receipt-title h4 {
   font-size: 18px;
   font-weight: 600;
-  color: #0f172a;
+  color: #1C1917;
   margin: 0 0 4px 0;
 }
 
@@ -552,7 +549,7 @@
 }
 
 .receipt-value {
-  color: #334155;
+  color: #1C1917;
   text-align: right;
   max-width: 60%;
   word-break: break-word;
@@ -581,14 +578,14 @@
 }
 
 .modal-btn.primary {
-  background: linear-gradient(135deg, #166534, #14532d);
+  background-color: #6B2A2D;
   border: none;
   color: white;
 }
 
 .modal-btn.primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.3);
+  box-shadow: 0 4px 12px rgba(107, 42, 45, 0.3);
 }
 
 .modal-btn.secondary {
@@ -598,8 +595,8 @@
 }
 
 .modal-btn.secondary:hover {
-  border-color: #166534;
-  color: #166534;
+  border-color: #6B2A2D;
+  color: #6B2A2D;
 }
 
 /* Empty State */
@@ -617,7 +614,7 @@
 
 .empty-state h3 {
   font-size: 18px;
-  color: #334155;
+  color: #1C1917;
   margin-bottom: 8px;
 }
 
